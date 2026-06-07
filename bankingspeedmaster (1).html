@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0a2540">
+<meta name="description" content="Banking Speed Master - Speed calculation practice for SBI, IBPS, RBI, RRB, SSC aspirants">
+<title>🏦 Thilak's Banking Speed Master</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --navy:#0a2540;--navy2:#0d2f4f;--blue:#1a73e8;--blue2:#1557b0;
+  --gold:#f5a623;--gold2:#e0931a;--green:#22c55e;--red:#ef4444;
+  --teal:#0ea5e9;--purple:#7c3aed;
+  --bg:#f0f4f8;--card:#ffffff;--text:#0a2540;--text2:#4a6080;--text3:#8aa0b8;
+  --border:#d0dce8;--radius:14px;--radius2:10px;
+}
+[data-theme=dark]{
+  --bg:#050e1a;--card:#0d1e2e;--text:#e8f0f8;--text2:#8aa8c8;--text3:#4a6080;
+  --border:#1a3050;--navy:#0d1e2e;--navy2:#081525;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);
+  display:flex;flex-direction:column;max-width:480px;margin:0 auto;font-size:14px;
+  box-shadow:0 0 40px rgba(0,0,0,.15)}
+.topbar{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;
+  justify-content:space-between;flex-shrink:0}
+.topbar h1{font-size:15px;font-weight:700}
+.topbar .sub{font-size:10px;opacity:.65;margin-top:2px}
+.icon-btn{background:rgba(255,255,255,.15);border:none;color:#fff;width:34px;height:34px;
+  border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.content{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.page{display:none;padding:14px 14px 80px;animation:fi .2s ease}
+.page.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.bottomnav{background:var(--card);border-top:1px solid var(--border);display:flex;flex-shrink:0;
+  padding-bottom:env(safe-area-inset-bottom,0)}
+.bnav{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 6px;
+  border:none;background:none;cursor:pointer;font-size:9px;color:var(--text3);font-family:inherit;transition:color .2s}
+.bnav.active{color:var(--blue)}
+.bnav .ni{font-size:20px}
+
+/* Cards */
+.card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:14px;margin-bottom:12px}
+.card-sm{padding:10px 12px}
+.card-title{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:12px}
+.sc.b{border-left:3px solid var(--blue)}.sc.g{border-left:3px solid var(--gold)}
+.sc.gr{border-left:3px solid var(--green)}.sc.p{border-left:3px solid var(--purple)}
+.sv{font-size:22px;font-weight:700;font-family:monospace}.sl{font-size:10px;color:var(--text3);margin-top:2px}
+.pb{height:8px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:6px}
+.pf{height:100%;border-radius:99px;transition:width .6s}
+.fb{background:linear-gradient(90deg,var(--blue),var(--teal))}
+.fg{background:linear-gradient(90deg,var(--gold),#f97316)}
+.fgr{background:linear-gradient(90deg,var(--green),#84cc16)}
+.fp{background:linear-gradient(90deg,var(--purple),#a855f7)}
+
+/* Streak banner */
+.streak{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--radius);
+  padding:18px;margin-bottom:12px;color:#fff;position:relative;overflow:hidden}
+.streak::after{content:'🔥';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:48px;opacity:.25}
+.streak-n{font-size:42px;font-weight:800;font-family:monospace;color:var(--gold)}
+.streak-l{font-size:12px;opacity:.7;margin-top:2px}
+
+/* Quote */
+.qcard{background:linear-gradient(135deg,#0f3460,#16213e);color:#fff;border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.qt{font-size:13px;line-height:1.6;font-style:italic;opacity:.9}
+.qs{font-size:11px;color:var(--gold);margin-top:8px;font-weight:700}
+
+/* Tabs */
+.tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:6px 14px;border-radius:99px;border:1px solid var(--border);background:var(--card);
+  cursor:pointer;font-size:12px;font-weight:600;color:var(--text2);white-space:nowrap;transition:all .2s;flex-shrink:0}
+.tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* Tables/reference */
+.rt{width:100%;border-collapse:collapse;font-size:12px}
+.rt th{background:var(--navy);color:#fff;padding:8px 10px;text-align:left;font-size:11px;font-weight:600}
+.rt td{padding:7px 10px;border-bottom:1px solid var(--border)}
+.rt tr:last-child td{border-bottom:none}
+.rt tr:nth-child(even) td{background:rgba(26,115,232,.04)}
+.hi{color:var(--blue);font-weight:700}
+
+/* Fraction grid */
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fi2{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);
+  padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.fl{font-size:15px;font-weight:700;font-family:monospace;color:var(--text)}
+.fr2{font-size:13px;font-weight:700;color:var(--blue)}
+
+/* Search */
+.sbox{display:flex;align-items:center;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius2);padding:0 12px;margin-bottom:14px}
+.sbox input{border:none;outline:none;background:none;padding:10px 8px;font-family:inherit;
+  font-size:13px;color:var(--text);flex:1}
+
+/* Mode cards */
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.mc{border-radius:var(--radius);padding:16px;cursor:pointer;color:#fff;overflow:hidden;transition:transform .15s}
+.mc:active{transform:scale(.96)}
+.mc h3{font-size:13px;font-weight:700}.mc p{font-size:11px;opacity:.8;margin-top:4px}
+.mc .mi{font-size:28px;margin-bottom:8px}
+.m1{background:linear-gradient(135deg,#1a73e8,#0d47a1)}.m2{background:linear-gradient(135deg,#7c3aed,#4c1d95)}
+.m3{background:linear-gradient(135deg,#f5a623,#c57a0a)}.m4{background:linear-gradient(135deg,#22c55e,#166534)}
+.m5{background:linear-gradient(135deg,#ef4444,#991b1b)}.m6{background:linear-gradient(135deg,#0ea5e9,#075985)}
+
+/* Quiz */
+.qbox{text-align:center;padding:20px 0}
+.qq{font-size:34px;font-weight:700;font-family:monospace;margin-bottom:8px}
+.qtimer{font-size:12px;color:var(--text2);margin-bottom:20px}
+.qtimer span{color:var(--blue);font-weight:700;font-family:monospace}
+.qi{width:100%;max-width:220px;text-align:center;font-size:24px;font-weight:700;font-family:monospace;
+  border:2px solid var(--border);border-radius:var(--radius);padding:12px;background:var(--bg);
+  color:var(--text);outline:none;margin-bottom:16px;transition:border-color .2s;display:block;margin-left:auto;margin-right:auto}
+.qi:focus{border-color:var(--blue)}.qi.ok{border-color:var(--green);background:rgba(34,197,94,.08)}
+.qi.err{border-color:var(--red);background:rgba(239,68,68,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 22px;
+  border-radius:var(--radius);border:none;cursor:pointer;font-family:inherit;font-size:13px;
+  font-weight:700;transition:all .15s}
+.btn:active{transform:scale(.96)}
+.btn-p{background:var(--blue);color:#fff}.btn-p:hover{background:var(--blue2)}
+.btn-g{background:var(--gold);color:#000}
+.btn-o{background:none;border:1.5px solid var(--border);color:var(--text)}
+.btn-r{background:var(--red);color:#fff}
+.btn-f{width:100%}.btn-s{padding:8px 16px;font-size:12px}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.ri{text-align:center;background:var(--bg);border-radius:var(--radius2);padding:12px}
+.rv{font-size:22px;font-weight:700;font-family:monospace}.rl{font-size:10px;color:var(--text3);margin-top:2px}
+
+/* Flashcard */
+.fcard{background:linear-gradient(135deg,var(--navy),#1a4a7a);border-radius:var(--radius);
+  padding:40px 24px;text-align:center;color:#fff;cursor:pointer;min-height:180px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .3s}
+.fcard.flip{background:linear-gradient(135deg,#166534,#15803d)}
+.fcl{font-size:11px;opacity:.6;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
+.fcc{font-size:38px;font-weight:800;font-family:monospace}
+.fch{font-size:11px;opacity:.5;margin-top:16px}
+.fcn{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.fcc2{font-size:12px;color:var(--text2);font-weight:600}
+
+/* Paper grid */
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+.pbox{aspect-ratio:1;border-radius:8px;border:1.5px solid var(--border);display:flex;
+  align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--text3);
+  cursor:pointer;transition:all .2s;background:var(--card)}
+.pbox.done{background:var(--green);border-color:var(--green);color:#fff;font-size:14px}
+
+/* Achievement badges */
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bitem{text-align:center;padding:14px 8px;border-radius:var(--radius2);border:1px solid var(--border);background:var(--card)}
+.bitem.on{border-color:var(--gold);background:rgba(245,166,35,.08)}
+.bicon{font-size:30px;margin-bottom:6px}
+.bitem.off .bicon{filter:grayscale(1);opacity:.35}
+.bname{font-size:10px;font-weight:600;color:var(--text2)}
+.bitem.on .bname{color:var(--gold)}
+
+/* Charts */
+.cbars{display:flex;align-items:flex-end;gap:5px;height:110px;padding:0 2px}
+.cbi{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.cbf{width:100%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--blue),var(--teal));min-height:4px;transition:height .6s}
+.cbl{font-size:9px;color:var(--text3)}
+
+/* Daily dots */
+.ddots{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.dd{width:27px;height:27px;border-radius:50%;border:2px solid var(--border);display:flex;
+  align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--text3);cursor:pointer}
+.dd.done{background:var(--green);border-color:var(--green);color:#fff}
+.dd.cur{border-color:var(--blue);color:var(--blue)}
+
+/* Settings */
+.srow{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)}
+.srow:last-child{border-bottom:none}
+.slbl{font-size:14px;font-weight:600}.ssub{font-size:11px;color:var(--text3);margin-top:2px}
+.toggle{width:44px;height:24px;background:var(--border);border-radius:99px;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--blue)}
+.toggle::after{content:'';width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;
+  top:2px;left:2px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.toggle.on::after{left:22px}
+
+/* Mock */
+.mdur{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.mdb{border:1.5px solid var(--border);border-radius:var(--radius2);padding:12px;text-align:center;cursor:pointer;background:var(--card);transition:all .2s}
+.mdb.sel{border-color:var(--blue);background:rgba(26,115,232,.07)}
+.mdb strong{display:block;font-size:18px;font-weight:700;color:var(--text)}
+.mdb span{font-size:10px;color:var(--text3)}
+.tchip{display:inline-flex;margin:3px;padding:5px 11px;border-radius:99px;border:1px solid var(--border);
+  font-size:11px;font-weight:600;cursor:pointer;color:var(--text2);background:var(--card);transition:all .2s}
+.tchip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.mopt{padding:12px 16px;border-radius:10px;border:1.5px solid var(--border);cursor:pointer;
+  font-size:13px;font-weight:600;transition:all .2s;margin-bottom:8px;background:var(--card)}
+.mopt.sel{border-color:var(--blue);background:rgba(26,115,232,.07)}
+
+/* Misc */
+.hdiv{height:1px;background:var(--border);margin:12px 0}
+.row{display:flex;align-items:center;justify-content:space-between}
+.tg{color:var(--green)}.tr{color:var(--red)}.tb{color:var(--blue)}.tgo{color:var(--gold)}.tp{color:var(--purple)}
+.fw7{font-weight:700}.fs11{font-size:11px}.fs12{font-size:12px}.fs13{font-size:13px}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mb8{margin-bottom:8px}
+.tc{text-align:center}.h{display:none}
+.qsec{background:linear-gradient(90deg,var(--blue),var(--teal));color:#fff;border-radius:var(--radius2);
+  padding:9px 14px;margin-bottom:10px;font-size:12px;font-weight:700}
+.weak-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.weak-item:last-child{border-bottom:none}
+.wtag{background:rgba(239,68,68,.1);color:var(--red);padding:3px 10px;border-radius:99px;font-size:10px;font-weight:700}
+
+/* Memory sheet */
+.ms{margin-bottom:20px}
+.ms h2{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.ms h2 span{width:4px;height:18px;background:var(--blue);border-radius:99px;display:inline-block}
+
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+</style>
+</head>
+<body data-theme="light">
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div>
+    <h1>🏦 Thilak's Banking Speed Master</h1>
+    <div class="sub">SBI · IBPS · RBI · RRB · SSC Aspirants</div>
+  </div>
+  <button class="icon-btn" onclick="toggleTheme()" title="Toggle dark mode">🌙</button>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<!-- HOME PAGE -->
+<div class="page active" id="p-home">
+  <div id="h-date" style="font-size:12px;color:var(--text3);margin-bottom:12px;font-weight:600"></div>
+
+  <div class="streak">
+    <div class="streak-l">🔥 Current Streak</div>
+    <div class="streak-n" id="h-streak">0</div>
+    <div class="streak-l">days in a row</div>
+  </div>
+
+  <div class="sg">
+    <div class="sc b"><div class="sv" id="h-total">0</div><div class="sl">📊 Questions</div></div>
+    <div class="sc g"><div class="sv" id="h-acc">0%</div><div class="sl">🎯 Accuracy</div></div>
+    <div class="sc gr"><div class="sv" id="h-time">0m</div><div class="sl">⏱️ Practice Time</div></div>
+    <div class="sc p"><div class="sv" id="h-speed">0</div><div class="sl">⚡ Speed Score</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Goal Progress</div>
+    <div class="row mb8"><span class="fs12 fw7">Daily (50 Qs)</span><span class="fs11 tb" id="h-d-pct">0%</span></div>
+    <div class="pb"><div class="pf fb" id="h-d-bar" style="width:0%"></div></div>
+    <div class="hdiv"></div>
+    <div class="row mb8"><span class="fs12 fw7">Weekly (350 Qs)</span><span class="fs11 tgo" id="h-w-pct">0%</span></div>
+    <div class="pb"><div class="pf fg" id="h-w-bar" style="width:0%"></div></div>
+    <div class="hdiv"></div>
+    <div class="row mb8"><span class="fs12 fw7">Monthly (1500 Qs)</span><span class="fs11 tg" id="h-m-pct">0%</span></div>
+    <div class="pb"><div class="pf fgr" id="h-m-bar" style="width:0%"></div></div>
+  </div>
+
+  <div class="qcard">
+    <div class="qt" id="h-quote">"The secret of getting ahead is getting started."</div>
+    <div class="qs" id="h-qsrc">— Mark Twain</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Quick Actions</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button class="btn btn-p btn-f btn-s" onclick="goTo('p-daily')">📝 Daily Booster</button>
+      <button class="btn btn-g btn-f btn-s" onclick="goTo('p-practice')">⚡ Speed Lab</button>
+      <button class="btn btn-o btn-f btn-s" onclick="goTo('p-flash')">🃏 Flashcards</button>
+      <button class="btn btn-o btn-f btn-s" onclick="goTo('p-mock')">🎓 Mock Test</button>
+    </div>
+  </div>
+</div>
+
+<!-- REFERENCE PAGE -->
+<div class="page" id="p-ref">
+  <div class="sbox"><span>🔍</span><input id="rsearch" type="text" placeholder="Search tables, squares, fractions..."></div>
+  <div class="tabs">
+    <div class="tab active" onclick="rTab('tables',this)">Tables</div>
+    <div class="tab" onclick="rTab('squares',this)">Squares</div>
+    <div class="tab" onclick="rTab('cubes',this)">Cubes</div>
+    <div class="tab" onclick="rTab('fractions',this)">Fractions</div>
+  </div>
+  <div id="r-tables">
+    <div id="r-tsel" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
+    <div class="card" id="r-tcontent"></div>
+  </div>
+  <div id="r-squares" class="h">
+    <div class="card" id="r-sqcontent"></div>
+    <div class="card mt8"><div class="card-title">Important Square Roots</div><div id="r-sqrtcontent"></div></div>
+  </div>
+  <div id="r-cubes" class="h">
+    <div class="card" id="r-cbcontent"></div>
+    <div class="card mt8"><div class="card-title">Important Cube Roots</div><div id="r-cbrtcontent"></div></div>
+  </div>
+  <div id="r-fractions" class="h">
+    <div class="fg2" id="r-frcontent"></div>
+  </div>
+</div>
+
+<!-- PRACTICE PAGE -->
+<div class="page" id="p-practice">
+  <div id="pr-home">
+    <div class="row mb8"><h2 style="font-size:16px;font-weight:700">⚡ Speed Practice Lab</h2></div>
+    <div class="mg">
+      <div class="mc m1" onclick="startPQ('tables')"><div class="mi">✖️</div><h3>Tables Sprint</h3><p>×1 to ×20</p></div>
+      <div class="mc m2" onclick="startPQ('squares')"><div class="mi">²</div><h3>Squares Sprint</h3><p>1² to 30²</p></div>
+      <div class="mc m3" onclick="startPQ('cubes')"><div class="mi">³</div><h3>Cubes Sprint</h3><p>1³ to 20³</p></div>
+      <div class="mc m4" onclick="startPQ('frac')"><div class="mi">½</div><h3>Fraction→%</h3><p>Cheat sheet</p></div>
+      <div class="mc m5" onclick="startPQ('pct')"><div class="mi">%</div><h3>%→Fraction</h3><p>Reverse test</p></div>
+      <div class="mc m6" onclick="startPQ('mixed')"><div class="mi">🌀</div><h3>Mixed Sprint</h3><p>All topics</p></div>
+    </div>
+    <div class="card"><div class="card-title">Recent Sessions</div><div id="pr-history" class="fs12" style="color:var(--text2)">No sessions yet. Start practicing!</div></div>
+  </div>
+
+  <div id="pr-quiz" class="h">
+    <div class="card card-sm row mb12">
+      <div><div class="fs11 tb fw7" id="pq-mode"></div><div class="fs12" id="pq-prog"></div></div>
+      <div style="text-align:right"><div class="fs11 tr">⏱️</div><div class="fs12 fw7" style="font-family:monospace" id="pq-timer">00:00</div></div>
+    </div>
+    <div class="card mb12">
+      <div class="qbox">
+        <div class="qq" id="pq-q">?</div>
+        <div class="qtimer">Q <span id="pq-qn">1</span>/20 · <span id="pq-qs">0</span>s</div>
+        <input class="qi" id="pq-ans" type="number" inputmode="decimal" placeholder="?" autocomplete="off" onkeydown="if(event.key==='Enter')subPQ()">
+        <div style="display:flex;gap:8px;justify-content:center">
+          <button class="btn btn-p btn-s" onclick="subPQ()">Submit ↵</button>
+          <button class="btn btn-o btn-s" onclick="skipPQ()">Skip</button>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="fs12"><span class="tg fw7" id="pq-c">0</span> ✓ &nbsp;<span class="tr fw7" id="pq-w">0</span> ✗</div>
+      <button class="btn btn-o btn-s" onclick="endPQ()">End Session</button>
+    </div>
+  </div>
+
+  <div id="pr-result" class="h">
+    <div class="card tc" style="padding:24px">
+      <div style="font-size:40px;margin-bottom:8px">🏆</div>
+      <h2 style="font-size:20px;margin-bottom:4px">Session Complete!</h2>
+      <div class="fs12 tb fw7 mb8" id="pr-mname"></div>
+      <div class="rg">
+        <div class="ri"><div class="rv tb" id="pr-t">0s</div><div class="rl">Time</div></div>
+        <div class="ri"><div class="rv tgo" id="pr-a">0%</div><div class="rl">Accuracy</div></div>
+        <div class="ri"><div class="rv tg" id="pr-c">0</div><div class="rl">Correct</div></div>
+        <div class="ri"><div class="rv tr" id="pr-w">0</div><div class="rl">Wrong</div></div>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:var(--radius2);padding:12px;margin:12px 0">
+        <div class="fs12 fw7" id="pr-rating">Speed Rating: ⭐⭐⭐</div>
+      </div>
+      <button class="btn btn-p btn-f" onclick="showPRHome()">Practice Again</button>
+    </div>
+  </div>
+</div>
+
+<!-- DAILY BOOSTER -->
+<div class="page" id="p-daily">
+  <div id="dl-home">
+    <div class="row mb12"><h2 style="font-size:16px;font-weight:700">📝 Daily Speed Booster</h2>
+      <span style="background:var(--blue);color:#fff;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600" id="dl-day">Day 1</span>
+    </div>
+    <div class="card">
+      <div class="card-title">Today's 50 Questions</div>
+      <div class="ddots" id="dl-dots"></div>
+      <div class="row mt8">
+        <span class="fs12 fw7">Done: <span class="tb" id="dl-done">0</span>/50</span>
+        <span class="fs12 fw7 tg">Score: <span id="dl-score">0</span></span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Category Breakdown</div>
+      <div id="dl-cats" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+    <button class="btn btn-p btn-f" style="margin-bottom:12px" onclick="startDL()" id="dl-start-btn">Start Today's Booster</button>
+    <div class="card"><div class="card-title">Previous Days</div><div id="dl-prev" class="fs12" style="color:var(--text2)">Complete today's session!</div></div>
+  </div>
+
+  <div id="dl-quiz" class="h">
+    <div class="card card-sm row mb12">
+      <div class="fs11 fw7 tb" id="dq-cat"></div>
+      <div class="fw7" style="font-family:monospace;color:var(--red);font-size:12px" id="dq-timer">00:00</div>
+    </div>
+    <div class="qsec" id="dq-sec"></div>
+    <div class="card tc" style="padding:24px">
+      <div class="qq" id="dq-q">?</div>
+      <div class="qtimer">Q <span id="dq-qn">1</span>/50</div>
+      <input class="qi" id="dq-ans" type="number" inputmode="decimal" placeholder="?" autocomplete="off" onkeydown="if(event.key==='Enter')subDQ()">
+      <div style="display:flex;gap:8px;justify-content:center">
+        <button class="btn btn-p btn-s" onclick="subDQ()">Submit ↵</button>
+        <button class="btn btn-o btn-s" onclick="skipDQ()">Skip</button>
+      </div>
+    </div>
+    <div class="row mt8">
+      <div class="fs12"><span class="tg fw7" id="dq-c">0</span> ✓ &nbsp;<span class="tr fw7" id="dq-w">0</span> ✗</div>
+      <button class="btn btn-o btn-s" onclick="endDL()">End</button>
+    </div>
+  </div>
+
+  <div id="dl-result" class="h">
+    <div class="card tc" style="padding:24px">
+      <div style="font-size:40px;margin-bottom:8px">🎯</div>
+      <h2 style="font-size:20px;margin-bottom:4px">Daily Complete!</h2>
+      <div class="rg">
+        <div class="ri"><div class="rv tb" id="dr-sc">0/50</div><div class="rl">Score</div></div>
+        <div class="ri"><div class="rv tgo" id="dr-ac">0%</div><div class="rl">Accuracy</div></div>
+        <div class="ri"><div class="rv tg" id="dr-ti">0s</div><div class="rl">Time</div></div>
+        <div class="ri"><div class="rv tr" id="dr-wr">0</div><div class="rl">Wrong</div></div>
+      </div>
+      <button class="btn btn-p btn-f mt12" onclick="showDLHome()">Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- MORE PAGE (Flash, Revision, Mock, Analytics, Achievements, Papers, Memory, Settings) -->
+<div class="page" id="p-flash">
+  <div class="row mb12"><h2 style="font-size:16px;font-weight:700">🃏 Flashcard Memory</h2></div>
+  <div class="tabs">
+    <div class="tab active" onclick="fcTab('frac',this)">Fractions</div>
+    <div class="tab" onclick="fcTab('squares',this)">Squares</div>
+    <div class="tab" onclick="fcTab('cubes',this)">Cubes</div>
+    <div class="tab" onclick="fcTab('tables',this)">Tables</div>
+  </div>
+  <div class="fcard" id="fcard" onclick="flipFC()">
+    <div class="fcl" id="fc-lbl">FRACTION</div>
+    <div class="fcc" id="fc-front">1/2</div>
+    <div class="fch">Tap to reveal answer</div>
+  </div>
+  <div class="fcn">
+    <button class="btn btn-o btn-s" onclick="fcPrev()">← Prev</button>
+    <span class="fcc2" id="fc-ctr">1/1</span>
+    <button class="btn btn-o btn-s" onclick="fcNext()">Next →</button>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button class="btn btn-o btn-f btn-s" onclick="fcShuffle()">🔀 Shuffle</button>
+    <button class="btn btn-p btn-f btn-s" id="fc-auto-btn" onclick="fcAuto()">▶ Auto Play</button>
+  </div>
+  <div class="card mt8">
+    <div class="card-title">Auto-flip Speed</div>
+    <input type="range" min="1" max="5" value="3" id="fc-speed" style="width:100%">
+    <div class="row mt8"><span class="fs11" style="color:var(--text3)">Slow</span><span class="fs11" style="color:var(--text3)">Fast</span></div>
+  </div>
+</div>
+
+<div class="page" id="p-revision">
+  <div class="row mb12"><h2 style="font-size:16px;font-weight:700">📚 Revision Mode</h2></div>
+  <div class="card"><div class="card-title">Today's Weak Areas</div><div id="rv-today"></div></div>
+  <div class="card"><div class="card-title">Most Mistaken Topics</div><div id="rv-all"></div></div>
+  <div class="card"><div class="card-title">Revision Queue (Last 10)</div><div id="rv-queue"></div></div>
+</div>
+
+<div class="page" id="p-mock">
+  <div id="mk-setup">
+    <div class="row mb12"><h2 style="font-size:16px;font-weight:700">🎓 Mock Test Center</h2></div>
+    <div class="card">
+      <div class="card-title">Duration</div>
+      <div class="mdur">
+        <div class="mdb sel" id="md15" onclick="selDur(15,this)"><strong>15</strong><span>Minutes</span></div>
+        <div class="mdb" id="md30" onclick="selDur(30,this)"><strong>30</strong><span>Minutes</span></div>
+        <div class="mdb" id="md60" onclick="selDur(60,this)"><strong>60</strong><span>Minutes</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Topics</div>
+      <div id="mk-topics"></div>
+    </div>
+    <button class="btn btn-p btn-f mb12" onclick="startMock()">Start Mock Test</button>
+    <div class="card"><div class="card-title">Past Mock Tests</div><div id="mk-past" class="fs12" style="color:var(--text2)">No mocks completed yet.</div></div>
+  </div>
+  <div id="mk-quiz" class="h">
+    <div class="card card-sm row mb12">
+      <div class="fs12 fw7">Q <span id="mq-n">1</span>/<span id="mq-tot">20</span></div>
+      <div class="fw7" style="font-family:monospace;color:var(--red);font-size:12px" id="mq-timer">15:00</div>
+    </div>
+    <div class="card" style="padding:18px">
+      <div class="fs12 fw7 tb mb8" id="mq-topic"></div>
+      <div class="fs13 mb16" id="mq-question" style="line-height:1.7"></div>
+      <div id="mq-opts"></div>
+    </div>
+    <div class="row mt10">
+      <div class="fs12 tb">Answered: <span id="mq-ans-count" class="fw7">0</span></div>
+      <button class="btn btn-o btn-s" onclick="subMock()">Submit Test</button>
+    </div>
+  </div>
+  <div id="mk-result" class="h">
+    <div class="card tc" style="padding:24px">
+      <div style="font-size:40px;margin-bottom:8px">🏅</div>
+      <h2 style="font-size:20px;margin-bottom:4px">Mock Complete!</h2>
+      <div class="rg">
+        <div class="ri"><div class="rv tb" id="mr-sc">0</div><div class="rl">Score</div></div>
+        <div class="ri"><div class="rv tgo" id="mr-ac">0%</div><div class="rl">Accuracy</div></div>
+        <div class="ri"><div class="rv tg" id="mr-ti">0m</div><div class="rl">Time</div></div>
+        <div class="ri"><div class="rv tp" id="mr-rk">B+</div><div class="rl">Rank Est.</div></div>
+      </div>
+      <button class="btn btn-p btn-f mt12" onclick="showMkSetup()">Back to Mock Center</button>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="p-more">
+  <div class="tabs">
+    <div class="tab active" onclick="moreTab('analytics',this)">Analytics</div>
+    <div class="tab" onclick="moreTab('achievements',this)">Badges</div>
+    <div class="tab" onclick="moreTab('papers',this)">100 Papers</div>
+    <div class="tab" onclick="moreTab('memory',this)">Memory</div>
+    <div class="tab" onclick="moreTab('settings',this)">Settings</div>
+  </div>
+
+  <div id="mt-analytics">
+    <div class="card"><div class="card-title">Weekly Practice (Qs/Day)</div><div class="cbars" id="wk-chart"></div><div style="display:flex;justify-content:space-around;margin-top:6px" id="wk-lbls"></div></div>
+    <div class="sg">
+      <div class="sc b"><div class="sv" id="an-tot">0</div><div class="sl">Total Questions</div></div>
+      <div class="sc g"><div class="sv" id="an-acc">0%</div><div class="sl">Avg Accuracy</div></div>
+      <div class="sc gr"><div class="sv" id="an-str">0</div><div class="sl">Best Streak</div></div>
+      <div class="sc p"><div class="sv" id="an-mks">0</div><div class="sl">Mocks Done</div></div>
+    </div>
+    <div class="card"><div class="card-title">Accuracy Trend (Last 7 Sessions)</div><div class="cbars" id="ac-chart" style="height:80px"></div></div>
+  </div>
+
+  <div id="mt-achievements" class="h">
+    <div class="bgrid" id="ach-grid"></div>
+  </div>
+
+  <div id="mt-papers" class="h">
+    <div class="card">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:12px">
+        <div><div class="fs11" style="color:var(--text3)">Completed</div><div class="fs12 fw7 tg" id="pp-done">0</div></div>
+        <div><div class="fs11" style="color:var(--text3)">Remaining</div><div class="fs12 fw7 tr" id="pp-rem">100</div></div>
+        <div><div class="fs11" style="color:var(--text3)">Progress</div><div class="fs12 fw7 tb" id="pp-pct">0%</div></div>
+      </div>
+      <div class="pb mb8"><div class="pf fgr" id="pp-bar" style="width:0%"></div></div>
+      <div class="fs11" style="color:var(--text3)" id="pp-eta">Complete papers to see estimated date.</div>
+    </div>
+    <div class="pgrid" id="paper-grid"></div>
+    <button class="btn btn-o btn-f btn-s mt8" onclick="resetPapers()">Reset All Papers</button>
+  </div>
+
+  <div id="mt-memory" class="h">
+    <div class="qcard mb12">
+      <div class="qt">📌 All-in-One Memory Sheet — scroll through and memorise before your exam!</div>
+    </div>
+    <div class="ms"><h2><span></span>Tables 1–20</h2><div id="mm-tables"></div></div>
+    <div class="ms"><h2><span></span>Squares 1–30</h2><div id="mm-squares"></div></div>
+    <div class="ms"><h2><span></span>Cubes 1–20</h2><div id="mm-cubes"></div></div>
+    <div class="ms"><h2><span></span>Fraction ↔ Percentage</h2><div class="fg2" id="mm-fractions"></div></div>
+  </div>
+
+  <div id="mt-settings" class="h">
+    <div class="card">
+      <div class="srow">
+        <div><div class="slbl">Dark Mode</div><div class="ssub">Night-friendly theme</div></div>
+        <div class="toggle" id="tg-dark" onclick="toggleTheme()"></div>
+      </div>
+      <div class="srow">
+        <div><div class="slbl">Font Size</div><div class="ssub">Adjust text size</div></div>
+        <div style="display:flex;gap:6px"><button class="btn btn-o btn-s" onclick="adjFont(-1)">A-</button><button class="btn btn-o btn-s" onclick="adjFont(1)">A+</button></div>
+      </div>
+      <div class="srow">
+        <div><div class="slbl">Sound Effects</div><div class="ssub">Answer feedback</div></div>
+        <div class="toggle" id="tg-sound" onclick="togSetting('sound')"></div>
+      </div>
+      <div class="srow">
+        <div><div class="slbl">Reset All Data</div><div class="ssub">Clear all progress</div></div>
+        <button class="btn btn-r btn-s" onclick="resetAll()">Reset</button>
+      </div>
+    </div>
+    <div class="card mt12">
+      <div class="card-title">About</div>
+      <div class="fs12" style="line-height:1.9;color:var(--text2)">
+        <b>Banking Speed Master v1.0</b><br>
+        For SBI Clerk · IBPS Clerk · IBPS PO · RBI Assistant · RRB · SSC aspirants.<br><br>
+        Practice daily for 90 days and watch your calculation speed transform! 🚀<br><br>
+        <b>Features:</b> Speed Lab · Daily Booster · Flashcards · Mock Tests · 100 Paper Tracker · Analytics · Achievements · Memory Sheet
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end content -->
+
+<!-- BOTTOM NAV -->
+<div class="bottomnav">
+  <button class="bnav active" id="nav-home" onclick="goTo('p-home')"><div class="ni">🏠</div>Home</button>
+  <button class="bnav" id="nav-ref" onclick="goTo('p-ref')"><div class="ni">📖</div>Reference</button>
+  <button class="bnav" id="nav-practice" onclick="goTo('p-practice')"><div class="ni">⚡</div>Practice</button>
+  <button class="bnav" id="nav-daily" onclick="goTo('p-daily')"><div class="ni">📝</div>Daily</button>
+  <button class="bnav" id="nav-more" onclick="goTo('p-more')"><div class="ni">☰</div>More</button>
+</div>
+
+<script>
+// ========== DATA ==========
+const FRACS=[
+  {f:'1/2',p:'50'},{f:'1/3',p:'33.33'},{f:'2/3',p:'66.67'},{f:'1/4',p:'25'},
+  {f:'3/4',p:'75'},{f:'1/5',p:'20'},{f:'2/5',p:'40'},{f:'3/5',p:'60'},
+  {f:'4/5',p:'80'},{f:'1/6',p:'16.67'},{f:'5/6',p:'83.33'},{f:'1/7',p:'14.29'},
+  {f:'2/7',p:'28.57'},{f:'3/7',p:'42.86'},{f:'4/7',p:'57.14'},{f:'5/7',p:'71.43'},
+  {f:'6/7',p:'85.71'},{f:'1/8',p:'12.5'},{f:'3/8',p:'37.5'},{f:'5/8',p:'62.5'},
+  {f:'7/8',p:'87.5'},{f:'1/9',p:'11.11'},{f:'2/9',p:'22.22'},{f:'3/9',p:'33.33'},
+  {f:'4/9',p:'44.44'},{f:'5/9',p:'55.55'},{f:'6/9',p:'66.66'},{f:'7/9',p:'77.77'},
+  {f:'8/9',p:'88.88'},{f:'1/11',p:'9.09'},{f:'2/11',p:'18.18'},{f:'3/11',p:'27.27'},
+  {f:'4/11',p:'36.36'},{f:'5/11',p:'45.45'},{f:'6/11',p:'54.54'},{f:'7/11',p:'63.63'},
+  {f:'8/11',p:'72.72'},{f:'9/11',p:'81.81'},{f:'10/11',p:'90.90'},{f:'1/12',p:'8.33'},
+  {f:'1/13',p:'7.69'},{f:'1/14',p:'7.14'},{f:'1/15',p:'6.67'},{f:'1/16',p:'6.25'},
+  {f:'1/24',p:'4.17'},{f:'1/40',p:'2.5'}
+];
+
+const QUOTES=[
+  {t:'"Success is not final, failure is not fatal: It is the courage to continue that counts."',s:'Winston Churchill'},
+  {t:'"The secret of getting ahead is getting started."',s:'Mark Twain'},
+  {t:'"Small daily improvements over time lead to stunning results."',s:'Robin Sharma'},
+  {t:'"Winners don\'t do different things, they do things differently."',s:'Shiv Khera'},
+  {t:'"Don\'t watch the clock; do what it does. Keep going."',s:'Sam Levenson'},
+  {t:'"Hardships often prepare ordinary people for an extraordinary destiny."',s:'C.S. Lewis'},
+  {t:'"Believe you can and you\'re halfway there."',s:'Theodore Roosevelt'},
+  {t:'"It does not matter how slowly you go as long as you do not stop."',s:'Confucius'},
+  {t:'"Your speed doesn\'t matter, forward is forward."',s:'Unknown'},
+  {t:'"Consistency is the hallmark of the unimaginative."',s:'Oscar Wilde'},
+];
+
+const TOPICS=['Simplification','Approximation','Number Series','Percentage',
+  'Ratio & Proportion','Partnership','Profit & Loss','Simple Interest',
+  'Compound Interest','Time & Work','Pipes & Cisterns','Time Speed Distance',
+  'Boats & Streams','Ages','Data Interpretation'];
+
+const BADGES=[
+  {id:'b1',ic:'🌱',nm:'First Practice',req:'Attempt 1 question',ok:s=>s.tot>=1},
+  {id:'b2',ic:'💯',nm:'100 Questions',req:'100 questions',ok:s=>s.tot>=100},
+  {id:'b3',ic:'🔥',nm:'500 Questions',req:'500 questions',ok:s=>s.tot>=500},
+  {id:'b4',ic:'⚡',nm:'1000 Questions',req:'1000 questions',ok:s=>s.tot>=1000},
+  {id:'b5',ic:'🚀',nm:'5000 Questions',req:'5000 questions',ok:s=>s.tot>=5000},
+  {id:'b6',ic:'🗓️',nm:'7 Day Streak',req:'7 day streak',ok:s=>s.streak>=7},
+  {id:'b7',ic:'📅',nm:'30 Day Streak',req:'30 day streak',ok:s=>s.streak>=30},
+  {id:'b8',ic:'📜',nm:'100 Papers Done',req:'Complete 100 papers',ok:s=>s.papers>=100},
+  {id:'b9',ic:'💨',nm:'Speed Monster',req:'90%+ accuracy session',ok:s=>s.bestAcc>=90},
+  {id:'b10',ic:'👑',nm:'Calculation King',req:'5000+ questions',ok:s=>s.tot>=5000},
+  {id:'b11',ic:'⚔️',nm:'Banking Warrior',req:'30 day streak',ok:s=>s.streak>=30},
+];
+
+// ========== STORAGE ==========
+function sv(k,v){try{localStorage.setItem('bsm2_'+k,JSON.stringify(v))}catch(e){}}
+function ld(k,d){try{const v=localStorage.getItem('bsm2_'+k);return v!=null?JSON.parse(v):d}catch(e){return d}}
+
+let ST = ld('st',{tot:0,correct:0,streak:0,lastDate:'',time:0,sessions:[],bestAcc:0,papers:0,mocks:0});
+let PAPERS = ld('papers',Array(100).fill(null));
+let WEAK = ld('weak',{});
+let DAYH = ld('dayh',{});
+let MKHY = ld('mkhy',[]);
+let SETT = ld('sett',{dark:false,sound:true,fontSize:14});
+let selTopics = [...TOPICS];
+let mockDur = 15;
+
+function saveAll(){sv('st',ST);sv('papers',PAPERS);sv('weak',WEAK);sv('dayh',DAYH);sv('mkhy',MKHY);sv('sett',SETT);}
+
+function todayKey(){return new Date().toISOString().slice(0,10);}
+function pad2(n){return String(n).padStart(2,'0');}
+function fmtTime(s){return pad2(Math.floor(s/60))+':'+pad2(s%60);}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}}
+
+// ========== NAVIGATION ==========
+const navMap={
+  'p-home':'nav-home','p-ref':'nav-ref','p-practice':'nav-practice',
+  'p-daily':'nav-daily','p-more':'nav-more',
+  'p-flash':'nav-more','p-revision':'nav-more','p-mock':'nav-more'
+};
+
+function goTo(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.bnav').forEach(b=>b.classList.remove('active'));
+  const nb=navMap[id];if(nb)document.getElementById(nb).classList.add('active');
+  document.querySelector('.content').scrollTop=0;
+  if(id==='p-home')renderHome();
+  if(id==='p-ref')renderRef();
+  if(id==='p-flash')renderFlash();
+  if(id==='p-revision')renderRevision();
+  if(id==='p-daily')renderDLHome();
+  if(id==='p-mock')renderMkSetup();
+  if(id==='p-more'){moreTabActive='analytics';renderAnalytics();}
+}
+
+// ========== THEME ==========
+function toggleTheme(){
+  SETT.dark=!SETT.dark;
+  applyTheme();saveAll();
+}
+function applyTheme(){
+  document.body.setAttribute('data-theme',SETT.dark?'dark':'light');
+  const t=document.getElementById('tg-dark');
+  if(t)t.classList.toggle('on',SETT.dark);
+}
+function adjFont(d){SETT.fontSize=Math.max(12,Math.min(18,SETT.fontSize+d));document.body.style.fontSize=SETT.fontSize+'px';saveAll();}
+function togSetting(k){SETT[k]=!SETT[k];const t=document.getElementById('tg-'+k);if(t)t.classList.toggle('on',SETT[k]);saveAll();}
+function applySettings(){
+  applyTheme();
+  document.body.style.fontSize=SETT.fontSize+'px';
+  const ts=document.getElementById('tg-sound');if(ts)ts.classList.toggle('on',SETT.sound);
+}
+
+// ========== HOME ==========
+function updateStreak(){
+  const today=todayKey();
+  if(ST.lastDate===today)return;
+  const yd=new Date();yd.setDate(yd.getDate()-1);
+  if(ST.lastDate===yd.toISOString().slice(0,10))ST.streak=(ST.streak||0)+1;
+  else if(ST.lastDate&&ST.lastDate!==today)ST.streak=1;
+  else if(!ST.lastDate)ST.streak=1;
+  ST.lastDate=today;saveAll();
+}
+
+function renderHome(){
+  const d=new Date();
+  document.getElementById('h-date').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('h-streak').textContent=ST.streak||0;
+  document.getElementById('h-total').textContent=ST.tot||0;
+  const acc=ST.tot>0?Math.round(ST.correct/ST.tot*100):0;
+  document.getElementById('h-acc').textContent=acc+'%';
+  const min=Math.round((ST.time||0)/60);
+  document.getElementById('h-time').textContent=min>=60?Math.round(min/60)+'h':min+'m';
+  const spd=ST.sessions&&ST.sessions.length>0?Math.round(ST.sessions.slice(-5).reduce((a,s)=>a+(s.correct/Math.max(s.time,1)*60),0)/Math.min(ST.sessions.length,5)):0;
+  document.getElementById('h-speed').textContent=spd;
+  const todayQ=(DAYH[todayKey()]?.total)||0;
+  const wQ=getWeekQ();const mQ=getMonthQ();
+  document.getElementById('h-d-pct').textContent=Math.min(100,Math.round(todayQ/50*100))+'%';
+  document.getElementById('h-d-bar').style.width=Math.min(100,todayQ/50*100)+'%';
+  document.getElementById('h-w-pct').textContent=Math.min(100,Math.round(wQ/350*100))+'%';
+  document.getElementById('h-w-bar').style.width=Math.min(100,wQ/350*100)+'%';
+  document.getElementById('h-m-pct').textContent=Math.min(100,Math.round(mQ/1500*100))+'%';
+  document.getElementById('h-m-bar').style.width=Math.min(100,mQ/1500*100)+'%';
+  const qi=Math.floor(Date.now()/86400000)%QUOTES.length;const q=QUOTES[qi];
+  document.getElementById('h-quote').textContent=q.t;
+  document.getElementById('h-qsrc').textContent='— '+q.s;
+}
+function getWeekQ(){let t=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);t+=(DAYH[d.toISOString().slice(0,10)]?.total||0);}return t;}
+function getMonthQ(){const n=new Date();return Object.entries(DAYH).filter(([k])=>{const d=new Date(k);return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth();}).reduce((a,[,v])=>a+(v.total||0),0);}
+
+// ========== REFERENCE ==========
+let rCurTable=1;
+function rTab(tab,el){
+  document.querySelectorAll('#p-ref .tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  ['tables','squares','cubes','fractions'].forEach(t=>{
+    const e=document.getElementById('r-'+t);if(e)e.classList.toggle('h',t!==tab);
+  });
+  if(tab==='tables')renderTableContent(rCurTable);
+}
+
+function renderRef(){
+  renderTableSel();renderTableContent(1);renderSquares();renderCubes();renderFractionRef();
+}
+
+function renderTableSel(){
+  const c=document.getElementById('r-tsel');
+  if(c.children.length)return;
+  for(let i=1;i<=20;i++){
+    const b=document.createElement('div');
+    b.className='tab'+(i===1?' active':'');b.textContent=i;b.style.minWidth='34px';b.style.textAlign='center';
+    b.onclick=()=>{document.querySelectorAll('#r-tsel .tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');renderTableContent(i);};
+    c.appendChild(b);
+  }
+}
+
+function renderTableContent(n){
+  rCurTable=n;
+  let h='<table class="rt"><thead><tr><th>Expression</th><th>Result</th></tr></thead><tbody>';
+  for(let i=1;i<=20;i++)h+=`<tr><td>${n} × ${i}</td><td class="hi">${n*i}</td></tr>`;
+  h+='</tbody></table>';
+  document.getElementById('r-tcontent').innerHTML='<div class="card-title">Table of '+n+'</div>'+h;
+}
+
+function renderSquares(){
+  let h='<div class="card-title">Squares 1–30</div><table class="rt"><thead><tr><th>n</th><th>n²</th><th>n</th><th>n²</th></tr></thead><tbody>';
+  for(let i=1;i<=15;i++)h+=`<tr><td>${i}</td><td class="hi">${i*i}</td><td>${i+15}</td><td class="hi">${(i+15)*(i+15)}</td></tr>`;
+  h+='</tbody></table>';
+  document.getElementById('r-sqcontent').innerHTML=h;
+  const sq=[1,4,9,16,25,36,49,64,81,100,121,144,169,196,225,256,289,324,361,400];
+  let sh='<table class="rt"><thead><tr><th>Value</th><th>√ = </th></tr></thead><tbody>';
+  sq.forEach((v,i)=>sh+=`<tr><td>√${v}</td><td class="hi">${i+1}</td></tr>`);
+  sh+='</tbody></table>';
+  document.getElementById('r-sqrtcontent').innerHTML=sh;
+}
+
+function renderCubes(){
+  let h='<div class="card-title">Cubes 1–20</div><table class="rt"><thead><tr><th>n</th><th>n³</th><th>n</th><th>n³</th></tr></thead><tbody>';
+  for(let i=1;i<=10;i++)h+=`<tr><td>${i}</td><td class="hi">${i*i*i}</td><td>${i+10}</td><td class="hi">${(i+10)*(i+10)*(i+10)}</td></tr>`;
+  h+='</tbody></table>';
+  document.getElementById('r-cbcontent').innerHTML=h;
+  const cb=[1,8,27,64,125,216,343,512,729,1000];
+  let ch='<table class="rt"><thead><tr><th>Value</th><th>∛ = </th></tr></thead><tbody>';
+  cb.forEach((v,i)=>ch+=`<tr><td>∛${v}</td><td class="hi">${i+1}</td></tr>`);
+  ch+='</tbody></table>';
+  document.getElementById('r-cbrtcontent').innerHTML=ch;
+}
+
+function renderFractionRef(){
+  const c=document.getElementById('r-frcontent');
+  if(c.children.length)return;
+  FRACS.forEach(f=>{const d=document.createElement('div');d.className='fi2';d.innerHTML=`<span class="fl">${f.f}</span><span class="fr2">${f.p}%</span>`;c.appendChild(d);});
+}
+
+// ========== PRACTICE ==========
+let PQ={mode:'',qs:[],idx:0,c:0,w:0,st:0,elapsed:0,tmr:null,qtmr:null,qst:0};
+const MNAMES={tables:'Tables Sprint',squares:'Squares Sprint',cubes:'Cubes Sprint',frac:'Fraction→%',pct:'%→Fraction',mixed:'Mixed Sprint'};
+
+function genPQs(mode){
+  const qs=[];
+  if(mode==='tables'){for(let i=0;i<20;i++){const a=rn(1,20),b=rn(1,20);qs.push({q:`${a} × ${b}`,a:a*b,cat:'Tables'});}}
+  else if(mode==='squares'){const ns=rng(1,30);shuffle(ns);ns.slice(0,20).forEach(n=>qs.push({q:`${n}²`,a:n*n,cat:'Squares'}));}
+  else if(mode==='cubes'){const ns=rng(1,20);shuffle(ns);ns.slice(0,20).forEach(n=>qs.push({q:`${n}³`,a:n*n*n,cat:'Cubes'}));}
+  else if(mode==='frac'){const fs=[...FRACS];shuffle(fs);fs.slice(0,20).forEach(f=>qs.push({q:`${f.f} = ?%`,a:parseFloat(f.p),cat:'Fractions',tol:.1}));}
+  else if(mode==='pct'){const fs=[...FRACS];shuffle(fs);fs.slice(0,20).forEach(f=>qs.push({q:`${f.p}% = ?`,a:f.f,cat:'Fractions',txt:true}));}
+  else{
+    for(let i=0;i<5;i++){const a=rn(1,20),b=rn(1,20);qs.push({q:`${a}×${b}`,a:a*b,cat:'Tables'});}
+    rng(1,30,5).forEach(n=>qs.push({q:`${n}²`,a:n*n,cat:'Squares'}));
+    rng(1,20,5).forEach(n=>qs.push({q:`${n}³`,a:n*n*n,cat:'Cubes'}));
+    const fs=[...FRACS];shuffle(fs);fs.slice(0,5).forEach(f=>qs.push({q:`${f.f}=?%`,a:parseFloat(f.p),cat:'Fractions',tol:.1}));
+    shuffle(qs);
+  }
+  return qs;
+}
+function rn(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function rng(a,b,n){const r=[];for(let i=a;i<=b;i++)r.push(i);shuffle(r);return n?r.slice(0,n):r;}
+
+function startPQ(mode){
+  PQ.mode=mode;PQ.qs=genPQs(mode);PQ.idx=0;PQ.c=0;PQ.w=0;PQ.st=Date.now();
+  show3('pr-home','pr-quiz','pr-result',1);
+  document.getElementById('pq-mode').textContent=MNAMES[mode];
+  renderPQ();
+  PQ.tmr=setInterval(()=>{PQ.elapsed=Math.round((Date.now()-PQ.st)/1000);document.getElementById('pq-timer').textContent=fmtTime(PQ.elapsed);},1000);
+}
+
+function renderPQ(){
+  if(PQ.idx>=PQ.qs.length){endPQ();return;}
+  const q=PQ.qs[PQ.idx];
+  document.getElementById('pq-q').textContent=q.q;
+  document.getElementById('pq-qn').textContent=PQ.idx+1;
+  document.getElementById('pq-prog').textContent=(PQ.idx+1)+'/20';
+  document.getElementById('pq-qs').textContent='0';
+  const ans=document.getElementById('pq-ans');ans.value='';ans.className='qi';ans.focus();
+  document.getElementById('pq-c').textContent=PQ.c;document.getElementById('pq-w').textContent=PQ.w;
+  PQ.qst=Date.now();
+  if(PQ.qtmr)clearInterval(PQ.qtmr);
+  PQ.qtmr=setInterval(()=>document.getElementById('pq-qs').textContent=Math.round((Date.now()-PQ.qst)/1000),500);
+}
+
+function chkPQ(inp){
+  const q=PQ.qs[PQ.idx];
+  if(q.txt)return inp.toLowerCase().trim()===q.a.toLowerCase().trim();
+  const v=parseFloat(inp);return !isNaN(v)&&Math.abs(v-q.a)<=(q.tol||0);
+}
+
+function subPQ(){
+  const inp=document.getElementById('pq-ans').value.trim();if(!inp)return;
+  const ok=chkPQ(inp);
+  document.getElementById('pq-ans').className='qi '+(ok?'ok':'err');
+  if(ok)PQ.c++;else{PQ.w++;addWeak(PQ.qs[PQ.idx].cat,PQ.qs[PQ.idx].q,PQ.qs[PQ.idx].a);}
+  updST(ok);
+  setTimeout(()=>{PQ.idx++;renderPQ();},450);
+}
+
+function skipPQ(){const q=PQ.qs[PQ.idx];PQ.w++;addWeak(q.cat,q.q,q.a);updST(false);PQ.idx++;renderPQ();}
+
+function endPQ(){
+  clearInterval(PQ.tmr);clearInterval(PQ.qtmr);
+  const t=Math.round((Date.now()-PQ.st)/1000);
+  const tot=PQ.c+PQ.w;const acc=tot>0?Math.round(PQ.c/tot*100):0;
+  const rat=acc>=90?'⭐⭐⭐⭐⭐':acc>=75?'⭐⭐⭐⭐':acc>=60?'⭐⭐⭐':acc>=40?'⭐⭐':'⭐';
+  ST.sessions=ST.sessions||[];
+  ST.sessions.push({mode:PQ.mode,correct:PQ.c,total:tot,time:t,acc,date:todayKey()});
+  if(acc>ST.bestAcc)ST.bestAcc=acc;
+  saveAll();checkAch();
+  show3('pr-home','pr-quiz','pr-result',2);
+  document.getElementById('pr-mname').textContent=MNAMES[PQ.mode];
+  document.getElementById('pr-t').textContent=t+'s';document.getElementById('pr-a').textContent=acc+'%';
+  document.getElementById('pr-c').textContent=PQ.c;document.getElementById('pr-w').textContent=PQ.w;
+  document.getElementById('pr-rating').textContent='Speed Rating: '+rat;
+  // update session history display
+  const last3=(ST.sessions||[]).slice(-3).reverse();
+  document.getElementById('pr-history').innerHTML=last3.length?last3.map(s=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--border);font-size:12px"><span>${MNAMES[s.mode]||s.mode}</span><span class="fw7 tb">${s.correct}/${s.total}</span><span class="tg fw7">${s.acc}%</span></div>`).join(''):'No sessions yet.';
+}
+
+function showPRHome(){show3('pr-home','pr-quiz','pr-result',0);}
+
+// ========== DAILY BOOSTER ==========
+const DLCATS=[
+  {nm:'Tables',cnt:10,col:'#1a73e8'},{nm:'Squares',cnt:10,col:'#7c3aed'},
+  {nm:'Cubes',cnt:10,col:'#f5a623'},{nm:'Fractions',cnt:10,col:'#22c55e'},
+  {nm:'Percentage',cnt:10,col:'#ef4444'}
+];
+let DQ={qs:[],idx:0,c:0,w:0,st:0,tmr:null};
+
+function renderDLHome(){
+  const today=DAYH[todayKey()]||{total:0,correct:0};
+  const done=today.total||0;
+  // dots
+  const dots=document.getElementById('dl-dots');dots.innerHTML='';
+  for(let i=1;i<=50;i++){
+    const d=document.createElement('div');
+    d.className='dd'+(i<=done?' done':i===done+1?' cur':'');
+    d.textContent=i<=done?'✓':i;dots.appendChild(d);
+  }
+  document.getElementById('dl-done').textContent=done;
+  document.getElementById('dl-score').textContent=today.correct||0;
+  // cats
+  let catH='';let cum=0;
+  DLCATS.forEach(cat=>{
+    const cd=Math.min(cat.cnt,Math.max(0,done-cum));
+    const pct=Math.round(cd/cat.cnt*100);
+    catH+=`<div><div class="row mb8"><span class="fs12 fw7">${cat.nm}</span><span class="fs12" style="color:var(--text2)">${cd}/${cat.cnt}</span></div><div class="pb"><div class="pf" style="width:${pct}%;background:${cat.col}"></div></div></div>`;
+    cum+=cat.cnt;
+  });
+  document.getElementById('dl-cats').innerHTML=catH;
+  document.getElementById('dl-start-btn').textContent=done>=50?'✅ Completed! Redo':done>0?'Continue Booster':'Start Today\'s Booster';
+  // prev days
+  const entries=Object.entries(DAYH).sort(([a],[b])=>b.localeCompare(a)).slice(0,5);
+  document.getElementById('dl-prev').innerHTML=entries.length?entries.map(([k,v])=>`<div class="row" style="padding:7px 0;border-bottom:1px solid var(--border);font-size:12px"><span>${k}</span><span class="fw7 tb">${v.correct||0}/${v.total||0}</span><span class="tg fw7">${v.total?Math.round(v.correct/v.total*100):0}%</span></div>`).join(''):'Complete today\'s session to see history!';
+  document.getElementById('dl-day').textContent='Day '+(Object.keys(DAYH).length+1);
+}
+
+function genDLQs(){
+  const qs=[];
+  for(let i=0;i<10;i++){const a=rn(1,20),b=rn(1,20);qs.push({q:`${a} × ${b}`,a:a*b,cat:'Tables'});}
+  rng(1,30,10).forEach(n=>qs.push({q:`${n}²`,a:n*n,cat:'Squares'}));
+  rng(1,20,10).forEach(n=>qs.push({q:`${n}³`,a:n*n*n,cat:'Cubes'}));
+  const fs=[...FRACS];shuffle(fs);fs.slice(0,10).forEach(f=>qs.push({q:`${f.f}=?%`,a:parseFloat(f.p),cat:'Fractions',tol:.1}));
+  const ps=[...FRACS];shuffle(ps);ps.slice(0,10).forEach(f=>qs.push({q:`${f.p}%=?`,a:f.f,cat:'Percentage',txt:true}));
+  return qs;
+}
+
+function startDL(){
+  DQ.qs=genDLQs();DQ.idx=0;DQ.c=0;DQ.w=0;DQ.st=Date.now();
+  show3dl(1);renderDQ();
+  DQ.tmr=setInterval(()=>{const e=Math.round((Date.now()-DQ.st)/1000);document.getElementById('dq-timer').textContent=fmtTime(e);},1000);
+}
+
+function renderDQ(){
+  if(DQ.idx>=DQ.qs.length){endDL();return;}
+  const q=DQ.qs[DQ.idx];
+  const ci=Math.floor(DQ.idx/10);const cat=DLCATS[ci];
+  document.getElementById('dq-cat').textContent=cat?cat.nm+' Questions':'';
+  document.getElementById('dq-sec').textContent=(cat?cat.nm:'')+ ` — Q${(DQ.idx%10)+1}/10`;
+  document.getElementById('dq-q').textContent=q.q;
+  document.getElementById('dq-qn').textContent=DQ.idx+1;
+  const ans=document.getElementById('dq-ans');ans.value='';ans.className='qi';ans.focus();
+  document.getElementById('dq-c').textContent=DQ.c;document.getElementById('dq-w').textContent=DQ.w;
+}
+
+function chkDQ(inp){
+  const q=DQ.qs[DQ.idx];
+  if(q.txt)return inp.toLowerCase().trim()===q.a.toLowerCase().trim();
+  const v=parseFloat(inp);return !isNaN(v)&&Math.abs(v-q.a)<=(q.tol||0);
+}
+
+function subDQ(){
+  const inp=document.getElementById('dq-ans').value.trim();if(!inp)return;
+  const ok=chkDQ(inp);
+  document.getElementById('dq-ans').className='qi '+(ok?'ok':'err');
+  if(ok)DQ.c++;else{DQ.w++;addWeak(DQ.qs[DQ.idx].cat,DQ.qs[DQ.idx].q,DQ.qs[DQ.idx].a);}
+  updST(ok);
+  const td=DAYH[todayKey()]||{total:0,correct:0};
+  td.total=(td.total||0)+1;if(ok)td.correct=(td.correct||0)+1;
+  DAYH[todayKey()]=td;saveAll();
+  setTimeout(()=>{DQ.idx++;renderDQ();},400);
+}
+
+function skipDQ(){
+  const q=DQ.qs[DQ.idx];addWeak(q.cat,q.q,q.a);DQ.w++;updST(false);
+  const td=DAYH[todayKey()]||{total:0,correct:0};td.total=(td.total||0)+1;DAYH[todayKey()]=td;saveAll();
+  DQ.idx++;renderDQ();
+}
+
+function endDL(){
+  clearInterval(DQ.tmr);
+  const t=Math.round((Date.now()-DQ.st)/1000);
+  const tot=DQ.c+DQ.w;const acc=tot>0?Math.round(DQ.c/tot*100):0;
+  checkAch();show3dl(2);
+  document.getElementById('dr-sc').textContent=DQ.c+'/50';
+  document.getElementById('dr-ac').textContent=acc+'%';
+  document.getElementById('dr-ti').textContent=t+'s';
+  document.getElementById('dr-wr').textContent=DQ.w;
+}
+
+function showDLHome(){show3dl(0);renderDLHome();}
+function show3dl(n){
+  ['dl-home','dl-quiz','dl-result'].forEach((id,i)=>document.getElementById(id).classList.toggle('h',i!==n));
+}
+
+// ========== FLASHCARDS ==========
+const FC_DATA={
+  frac:FRACS.map(f=>({front:f.f,back:f.p+'%',fl:'Fraction',bl:'Percentage'})),
+  squares:Array.from({length:30},(_,i)=>({front:`${i+1}²`,back:String((i+1)*(i+1)),fl:'Square of',bl:'Answer'})),
+  cubes:Array.from({length:20},(_,i)=>({front:`${i+1}³`,back:String((i+1)*(i+1)*(i+1)),fl:'Cube of',bl:'Answer'})),
+  tables:(()=>{const a=[];for(let i=2;i<=12;i++)for(let j=1;j<=20;j++)a.push({front:`${i} × ${j}`,back:String(i*j),fl:'Tables',bl:'Answer'});return a;})()
+};
+let FC={type:'frac',cards:[],idx:0,flipped:false,autoTmr:null,autoOn:false};
+
+function fcTab(type,el){
+  FC.type=type;FC.idx=0;FC.flipped=false;
+  document.querySelectorAll('#p-flash .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');
+  FC.cards=[...FC_DATA[type]];renderFC();
+}
+function renderFlash(){FC.cards=[...FC_DATA[FC.type]];renderFC();}
+function renderFC(){
+  if(!FC.cards.length)return;
+  const c=FC.cards[FC.idx];
+  const el=document.getElementById('fcard');el.className='fcard'+(FC.flipped?' flip':'');
+  document.getElementById('fc-lbl').textContent=FC.flipped?c.bl:c.fl;
+  document.getElementById('fc-front').textContent=FC.flipped?c.back:c.front;
+  document.getElementById('fc-ctr').textContent=(FC.idx+1)+' / '+FC.cards.length;
+}
+function flipFC(){FC.flipped=!FC.flipped;renderFC();}
+function fcPrev(){FC.idx=Math.max(0,FC.idx-1);FC.flipped=false;renderFC();}
+function fcNext(){FC.idx=Math.min(FC.cards.length-1,FC.idx+1);FC.flipped=false;renderFC();}
+function fcShuffle(){shuffle(FC.cards);FC.idx=0;FC.flipped=false;renderFC();}
+function fcAuto(){
+  if(FC.autoOn){clearInterval(FC.autoTmr);FC.autoOn=false;document.getElementById('fc-auto-btn').textContent='▶ Auto Play';return;}
+  FC.autoOn=true;document.getElementById('fc-auto-btn').textContent='⏸ Pause';
+  const spd=6-document.getElementById('fc-speed').value;
+  FC.autoTmr=setInterval(()=>{
+    if(FC.flipped){FC.flipped=false;if(FC.idx<FC.cards.length-1)FC.idx++;else{clearInterval(FC.autoTmr);FC.autoOn=false;document.getElementById('fc-auto-btn').textContent='▶ Auto Play';}
+    }else FC.flipped=true;
+    renderFC();
+  },spd*800);
+}
+
+// ========== REVISION ==========
+function addWeak(cat,q,ans){
+  if(!WEAK[cat])WEAK[cat]=[];
+  WEAK[cat].push({q:String(q),ans:String(ans),date:todayKey()});
+  if(WEAK[cat].length>100)WEAK[cat]=WEAK[cat].slice(-100);
+  saveAll();
+}
+function renderRevision(){
+  const today=todayKey();
+  const tw=Object.entries(WEAK).map(([cat,items])=>({cat,cnt:items.filter(i=>i.date===today).length,tot:items.length})).filter(x=>x.cnt>0).sort((a,b)=>b.cnt-a.cnt);
+  document.getElementById('rv-today').innerHTML=tw.length?tw.map(w=>`<div class="weak-item"><span class="fs13 fw7">${w.cat}</span><span class="wtag">${w.cnt} wrong</span></div>`).join(''):'<div class="fs12" style="color:var(--text2);padding:8px 0">No mistakes today! 🎉</div>';
+  const aw=Object.entries(WEAK).map(([cat,items])=>({cat,tot:items.length})).sort((a,b)=>b.tot-a.tot);
+  document.getElementById('rv-all').innerHTML=aw.length?aw.map(w=>`<div class="weak-item"><span class="fs13 fw7">${w.cat}</span><span class="wtag">${w.tot} errors</span></div>`).join(''):'<div class="fs12" style="color:var(--text2);padding:8px 0">Perfect! No weak areas.</div>';
+  const recent=Object.values(WEAK).flat().slice(-10).reverse();
+  document.getElementById('rv-queue').innerHTML=recent.length?recent.map(w=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12px"><span class="fw7">${w.q}</span><span class="tb fw7">${w.ans}</span></div>`).join(''):'<div class="fs12" style="color:var(--text2);padding:8px 0">No items yet.</div>';
+}
+
+// ========== MOCK TEST ==========
+let MK={dur:15,qs:[],idx:0,tmr:null,st:0,answers:[]};
+
+function renderMkSetup(){renderMkTopics();renderPastMks();}
+function renderMkTopics(){
+  const c=document.getElementById('mk-topics');
+  c.innerHTML=TOPICS.map(t=>`<div class="tchip sel" onclick="togTopic('${t.replace(/'/g,"\\'")}',this)">${t}</div>`).join('');
+  selTopics=[...TOPICS];
+}
+function togTopic(t,el){
+  el.classList.toggle('sel');
+  if(el.classList.contains('sel'))selTopics.push(t);else selTopics=selTopics.filter(x=>x!==t);
+}
+function selDur(m,el){mockDur=m;document.querySelectorAll('.mdb').forEach(d=>d.classList.remove('sel'));el.classList.add('sel');}
+
+function genMKQs(){
+  const total=Math.round(mockDur*1.5);const qs=[];
+  const tpcs=selTopics.length>0?selTopics:TOPICS;
+  function mkQ(topic){
+    const ans=rn(50,500);
+    const opts=[ans];
+    while(opts.length<4){const o=rn(Math.max(1,ans-100),ans+100);if(!opts.includes(o))opts.push(o);}
+    shuffle(opts);
+    const templates={
+      'Percentage':{q:`What is ${rn(10,40)}% of ${rn(100,500)}?`},
+      'Simplification':{q:`${rn(20,100)} + ${rn(10,50)} × ${rn(2,10)} - ${rn(5,20)} = ?`},
+      'Profit & Loss':{q:`CP = ₹${rn(100,500)}, Profit = ${[10,15,20,25][rn(0,3)]}%. Find SP.`},
+      'Simple Interest':{q:`P=₹${rn(1,10)*1000}, R=${[5,8,10,12][rn(0,3)]}%, T=${rn(2,5)}yr. Find SI.`},
+      'Time & Work':{q:`A: ${rn(6,15)} days, B: ${rn(6,15)} days. Together?`},
+      'Ratio & Proportion':{q:`Ratio ${rn(1,5)}:${rn(1,5)}, total ₹${rn(2,10)*100}. Larger share?`},
+      'Number Series':{q:`${rn(1,20)}, ${rn(20,40)}, ${rn(40,60)}, ${rn(60,80)}, ?`},
+      'Partnership':{q:`A invests ₹${rn(2,8)*1000} for ${rn(6,12)} months, B ₹${rn(2,8)*1000} for ${rn(6,12)} months. Ratio?`},
+      'Compound Interest':{q:`P=₹${rn(1,5)*1000}, R=${[5,10,15][rn(0,2)]}%, T=${rn(2,4)}yr. Find CI.`},
+      'Time Speed Distance':{q:`Speed ${rn(30,90)} km/h, Distance ${rn(100,400)} km. Time=?`},
+      'Boats & Streams':{q:`Boat speed ${rn(10,20)} km/h, Stream ${rn(2,6)} km/h. Upstream speed?`},
+      'Ages':{q:`Father's age is ${rn(3,5)}× son's. After ${rn(5,15)} years sum=${rn(50,100)}. Find son's age now.`},
+      'Pipes & Cisterns':{q:`Pipe A fills in ${rn(6,15)} hrs, B in ${rn(6,15)} hrs. Together?`},
+    };
+    const tm=templates[topic]||templates['Simplification'];
+    const realAns=opts[0];
+    return{q:tm.q,a:realAns,opts,topic};
+  }
+  for(let i=0;i<total;i++)qs.push(mkQ(tpcs[i%tpcs.length]));
+  return qs;
+}
+
+function startMock(){
+  MK.qs=genMKQs();MK.idx=0;MK.answers=Array(MK.qs.length).fill(null);MK.st=Date.now();MK.dur=mockDur;
+  show3mk(1);renderMQ();
+  let rem=mockDur*60;
+  document.getElementById('mq-timer').textContent=fmtTime(rem);
+  MK.tmr=setInterval(()=>{rem--;document.getElementById('mq-timer').textContent=fmtTime(rem);if(rem<=0){clearInterval(MK.tmr);subMock();}},1000);
+}
+
+function renderMQ(){
+  const q=MK.qs[MK.idx];
+  document.getElementById('mq-n').textContent=MK.idx+1;
+  document.getElementById('mq-tot').textContent=MK.qs.length;
+  document.getElementById('mq-topic').textContent=q.topic;
+  document.getElementById('mq-question').textContent=q.q;
+  document.getElementById('mq-ans-count').textContent=MK.answers.filter(a=>a!==null).length;
+  document.getElementById('mq-opts').innerHTML=q.opts.map((o,i)=>{
+    const sel=MK.answers[MK.idx]===o;
+    return `<div class="mopt ${sel?'sel':''}" onclick="selMKAns(${JSON.stringify(o)},${MK.idx})">${'ABCD'[i]}. ${o}</div>`;
+  }).join('');
+}
+
+function selMKAns(v,qi){MK.answers[qi]=v;if(MK.idx<MK.qs.length-1){MK.idx++;renderMQ();}else renderMQ();}
+
+function subMock(){
+  clearInterval(MK.tmr);
+  const t=Math.round((Date.now()-MK.st)/1000);
+  const correct=MK.qs.filter((q,i)=>MK.answers[i]===q.a).length;
+  const acc=Math.round(correct/MK.qs.length*100);
+  const ranks=['A+','A','B+','B','C+','C'];
+  const rank=ranks[Math.min(5,Math.floor((100-acc)/17))];
+  MKHY.push({date:todayKey(),score:correct,total:MK.qs.length,acc,time:t,dur:MK.dur});
+  ST.mocks=(ST.mocks||0)+1;saveAll();checkAch();
+  show3mk(2);
+  document.getElementById('mr-sc').textContent=correct+'/'+MK.qs.length;
+  document.getElementById('mr-ac').textContent=acc+'%';
+  document.getElementById('mr-ti').textContent=Math.round(t/60)+'m';
+  document.getElementById('mr-rk').textContent=rank;
+}
+
+function showMkSetup(){show3mk(0);renderMkSetup();}
+function renderPastMks(){
+  const pm=document.getElementById('mk-past');
+  pm.innerHTML=MKHY.length?MKHY.slice(-5).reverse().map(m=>`<div class="row" style="padding:7px 0;border-bottom:1px solid var(--border);font-size:12px"><span>${m.date} · ${m.dur}min</span><span class="fw7 tb">${m.score}/${m.total}</span><span class="tg fw7">${m.acc}%</span></div>`).join(''):'No mocks completed yet.';
+}
+function show3mk(n){['mk-setup','mk-quiz','mk-result'].forEach((id,i)=>document.getElementById(id).classList.toggle('h',i!==n));}
+
+// ========== MORE ==========
+let moreTabActive='analytics';
+function moreTab(tab,el){
+  moreTabActive=tab;
+  document.querySelectorAll('#p-more .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');
+  ['analytics','achievements','papers','memory','settings'].forEach(t=>{
+    const e=document.getElementById('mt-'+t);if(e)e.classList.toggle('h',t!==tab);
+  });
+  if(tab==='analytics')renderAnalytics();
+  if(tab==='achievements')renderAch();
+  if(tab==='papers')renderPapers();
+  if(tab==='memory')renderMemory();
+  if(tab==='settings'){applySettings();}
+}
+
+function renderAnalytics(){
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const now=new Date();
+  const wd=[];
+  for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);wd.push({lbl:days[d.getDay()],val:DAYH[d.toISOString().slice(0,10)]?.total||0});}
+  const mx=Math.max(...wd.map(d=>d.val),1);
+  document.getElementById('wk-chart').innerHTML=wd.map(d=>`<div class="cbi"><div class="cbf" style="height:${Math.max(4,d.val/mx*90)}px"></div><div class="cbl">${d.val}</div></div>`).join('');
+  document.getElementById('wk-lbls').innerHTML=wd.map(d=>`<div class="cbl" style="flex:1;text-align:center">${d.lbl}</div>`).join('');
+  const acc=ST.tot>0?Math.round(ST.correct/ST.tot*100):0;
+  document.getElementById('an-tot').textContent=ST.tot||0;document.getElementById('an-acc').textContent=acc+'%';
+  document.getElementById('an-str').textContent=ST.streak||0;document.getElementById('an-mks').textContent=ST.mocks||0;
+  const s7=(ST.sessions||[]).slice(-7);
+  document.getElementById('ac-chart').innerHTML=s7.length?s7.map(s=>`<div class="cbi"><div class="cbf" style="height:${Math.max(4,s.acc/100*70)}px;background:linear-gradient(180deg,var(--green),var(--teal))"></div><div class="cbl">${s.acc}%</div></div>`).join(''):'<div class="fs12" style="color:var(--text3);padding:8px">No sessions yet</div>';
+}
+
+function renderAch(){
+  const pa=PAPERS.filter(Boolean).length;
+  const s={tot:ST.tot||0,streak:ST.streak||0,bestAcc:ST.bestAcc||0,papers:pa};
+  document.getElementById('ach-grid').innerHTML=BADGES.map(b=>{
+    const on=b.ok(s);
+    return `<div class="bitem ${on?'on':'off'}"><div class="bicon">${b.ic}</div><div class="bname">${b.nm}</div><div class="fs11" style="color:var(--text3);margin-top:2px">${b.req}</div></div>`;
+  }).join('');
+}
+
+function renderPapers(){
+  const done=PAPERS.filter(Boolean).length;const pct=done;
+  document.getElementById('pp-done').textContent=done;document.getElementById('pp-rem').textContent=100-done;
+  document.getElementById('pp-pct').textContent=pct+'%';document.getElementById('pp-bar').style.width=pct+'%';
+  if(done>0){const eta=Math.round((100-done)/(done/Math.max(1,Object.keys(DAYH).length)));document.getElementById('pp-eta').textContent=`Est. ~${eta} more days at current pace.`;}
+  const g=document.getElementById('paper-grid');g.innerHTML='';
+  for(let i=0;i<100;i++){
+    const b=document.createElement('div');b.className='pbox'+(PAPERS[i]?' done':'');
+    b.textContent=PAPERS[i]?'✓':i+1;
+    b.title=PAPERS[i]?`Paper ${i+1}: ${PAPERS[i].date} · ${PAPERS[i].score}%`:`Paper ${i+1}`;
+    b.onclick=()=>togglePaper(i);g.appendChild(b);
+  }
+}
+
+function togglePaper(i){
+  if(PAPERS[i]){if(confirm('Remove Paper '+(i+1)+'?')){PAPERS[i]=null;}}
+  else{const sc=prompt(`Score % for Paper ${i+1}:`,'');if(sc!==null){PAPERS[i]={date:todayKey(),score:parseInt(sc)||0};ST.papers=PAPERS.filter(Boolean).length;}}
+  saveAll();checkAch();renderPapers();
+}
+
+function resetPapers(){if(confirm('Reset all 100 papers?')){PAPERS=Array(100).fill(null);ST.papers=0;saveAll();renderPapers();}}
+
+function renderMemory(){
+  // Tables
+  let mt='';
+  for(let n=1;n<=20;n++){
+    mt+=`<div class="card" style="margin-bottom:10px"><div class="card-title" style="font-size:14px;font-weight:700;color:var(--blue)">Table of ${n}</div>`;
+    mt+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;font-size:12px">';
+    for(let i=1;i<=10;i++)mt+=`<div style="padding:3px 0">${n}×${i}=<b>${n*i}</b></div>`;
+    mt+='</div></div>';
+  }
+  document.getElementById('mm-tables').innerHTML=mt;
+  // Squares
+  let ms='<table class="rt" style="font-size:12px"><thead><tr><th>n</th><th>n²</th><th>n</th><th>n²</th></tr></thead><tbody>';
+  for(let i=1;i<=15;i++)ms+=`<tr><td>${i}</td><td class="hi">${i*i}</td><td>${i+15}</td><td class="hi">${(i+15)*(i+15)}</td></tr>`;
+  ms+='</tbody></table><br>';
+  ms+='<table class="rt" style="font-size:12px"><thead><tr><th>√n</th><th>=</th></tr></thead><tbody>';
+  [1,4,9,16,25,36,49,64,81,100,121,144,169,196,225,256,289,324,361,400,441,484,529,576,625,676,729,784,841,900].forEach((v,i)=>ms+=`<tr><td>√${v}</td><td class="hi">${i+1}</td></tr>`);
+  ms+='</tbody></table>';
+  document.getElementById('mm-squares').innerHTML=ms;
+  // Cubes
+  let mc='<table class="rt" style="font-size:12px"><thead><tr><th>n</th><th>n³</th><th>n</th><th>n³</th></tr></thead><tbody>';
+  for(let i=1;i<=10;i++)mc+=`<tr><td>${i}</td><td class="hi">${i*i*i}</td><td>${i+10}</td><td class="hi">${(i+10)*(i+10)*(i+10)}</td></tr>`;
+  mc+='</tbody></table><br>';
+  mc+='<table class="rt" style="font-size:12px"><thead><tr><th>∛n</th><th>=</th></tr></thead><tbody>';
+  [1,8,27,64,125,216,343,512,729,1000].forEach((v,i)=>mc+=`<tr><td>∛${v}</td><td class="hi">${i+1}</td></tr>`);
+  mc+='</tbody></table>';
+  document.getElementById('mm-cubes').innerHTML=mc;
+  // Fractions
+  const mf=document.getElementById('mm-fractions');mf.innerHTML='';
+  FRACS.forEach(f=>{const d=document.createElement('div');d.className='fi2';d.innerHTML=`<span class="fl">${f.f}</span><span class="fr2">${f.p}%</span>`;mf.appendChild(d);});
+}
+
+// ========== STATS ==========
+function updST(ok){
+  ST.tot=(ST.tot||0)+1;if(ok)ST.correct=(ST.correct||0)+1;
+  updateStreak();saveAll();
+}
+function checkAch(){
+  const pa=PAPERS.filter(Boolean).length;
+  const s={tot:ST.tot||0,streak:ST.streak||0,bestAcc:ST.bestAcc||0,papers:pa};
+  BADGES.forEach(b=>{if(b.ok(s))ST['a_'+b.id]=true;});saveAll();
+}
+
+// ========== HELPERS ==========
+function show3(a,b,c,n){[a,b,c].forEach((id,i)=>document.getElementById(id).classList.toggle('h',i!==n));}
+function resetAll(){if(confirm('Reset ALL data? This cannot be undone.')){localStorage.clear();location.reload();}}
+
+// ========== INIT ==========
+function init(){
+  applySettings();updateStreak();
+  renderHome();renderRef();renderFlash();renderDLHome();renderMkSetup();
+}
+window.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>

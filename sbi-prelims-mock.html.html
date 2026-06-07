@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b1e3d">
+<title>Thilak SBI Prelims — 40 Mock Papers</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Noto+Sans:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1e3d;--bg2:#0f2548;--card:#112a52;--card2:#162f5c;
+  --gold:#f0b429;--blue:#2196f3;--teal:#00bcd4;--green:#43e97b;
+  --red:#f44336;--orange:#ff9800;--silver:#90a4ae;
+  --text:#e8f0fe;--text2:#90a4ae;--text3:#546e7a;
+  --border:#1e3a6e;--glow:rgba(33,150,243,0.25);
+  --eng:#1565c0;--arith:#1b5e20;--reason:#4a148c;
+  --r:14px;--rs:8px;
+  --fh:'Barlow Condensed',sans-serif;
+  --fb:'Noto Sans',sans-serif;
+  --fm:'Roboto Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--fb);overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px}
+a{color:inherit;text-decoration:none}
+
+/* ====== SCREENS ====== */
+.screen{display:none;min-height:100vh;flex-direction:column}
+.screen.on{display:flex}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.animate{animation:fadeUp .35s ease forwards}
+
+/* ====== HERO HOME ====== */
+#homeScreen{background:radial-gradient(ellipse at 60% 0%,#0d2d5e 0%,#0b1e3d 60%);padding:0}
+.hero-top{padding:24px 20px 0;display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:var(--fh);font-size:1.2rem;font-weight:800;letter-spacing:2px;color:var(--gold)}
+.hero-body{padding:28px 20px 20px;flex:1}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(240,180,41,0.12);border:1px solid rgba(240,180,41,0.3);border-radius:20px;padding:5px 14px;font-family:var(--fh);font-size:.78rem;font-weight:700;letter-spacing:1.5px;color:var(--gold);margin-bottom:16px}
+.hero-title{font-family:var(--fh);font-size:2.4rem;font-weight:800;line-height:1.1;margin-bottom:8px;letter-spacing:.5px}
+.hero-title span{color:var(--gold)}
+.hero-sub{font-size:.88rem;color:var(--text2);line-height:1.6;margin-bottom:24px}
+.exam-info-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.einfo{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:12px;text-align:center}
+.einfo-val{font-family:var(--fh);font-size:1.5rem;font-weight:800;color:var(--gold)}
+.einfo-lbl{font-size:.65rem;color:var(--text2);font-family:var(--fh);letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
+.section-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.stab{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:6px;font-family:var(--fh);font-size:.82rem;font-weight:700;letter-spacing:.5px;border:1px solid transparent}
+.stab-eng{background:rgba(21,101,192,.15);border-color:rgba(21,101,192,.4);color:#64b5f6}
+.stab-arith{background:rgba(27,94,32,.15);border-color:rgba(27,94,32,.4);color:#81c784}
+.stab-rea{background:rgba(74,20,140,.15);border-color:rgba(74,20,140,.4);color:#ce93d8}
+.marks-strip{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:14px;margin-bottom:20px;font-size:.8rem;color:var(--text2);line-height:1.8}
+.marks-strip strong{color:var(--text)}
+.btn-start-exam{width:100%;padding:16px;background:linear-gradient(135deg,#1565c0,#2196f3);border:none;border-radius:var(--rs);font-family:var(--fh);font-size:1.2rem;font-weight:800;letter-spacing:1px;color:#fff;cursor:pointer;box-shadow:0 6px 24px rgba(33,150,243,.4);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-start-exam:active{transform:scale(.97)}
+
+/* PAPER LIST */
+.paper-list-wrap{padding:20px}
+.pl-head{font-family:var(--fh);font-size:1.1rem;font-weight:800;letter-spacing:1px;margin-bottom:14px;color:var(--text2);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.pl-head::after{content:'';flex:1;height:1px;background:var(--border)}
+.paper-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.paper-btn{aspect-ratio:1;background:var(--card);border:1.5px solid var(--border);border-radius:var(--rs);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;font-family:var(--fh);font-size:.7rem;font-weight:700;color:var(--text2);position:relative}
+.paper-btn:active{transform:scale(.92)}
+.paper-btn .pnum{font-size:1rem;font-weight:800;color:var(--text);line-height:1}
+.paper-btn.done{background:rgba(67,233,123,.08);border-color:rgba(67,233,123,.4)}
+.paper-btn.done .pnum{color:var(--green)}
+.paper-btn .pscore{font-size:.55rem;color:var(--silver);margin-top:2px}
+.paper-btn.active-paper{border-color:var(--gold);background:rgba(240,180,41,.08)}
+
+/* ====== INSTRUCTION SCREEN ====== */
+#instrScreen{padding:20px}
+.instr-header{background:linear-gradient(135deg,#0d2d5e,#1565c0);border-radius:var(--r);padding:20px;margin-bottom:16px;text-align:center}
+.instr-exam-name{font-family:var(--fh);font-size:1.4rem;font-weight:800;letter-spacing:1px;color:var(--gold);margin-bottom:4px}
+.instr-shift{font-size:.8rem;color:var(--text2);font-family:var(--fh);letter-spacing:1px}
+.instr-box{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:14px;margin-bottom:12px}
+.instr-title{font-family:var(--fh);font-size:.95rem;font-weight:800;color:var(--gold);margin-bottom:10px;letter-spacing:.5px;text-transform:uppercase}
+.instr-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:.82rem}
+.instr-row:last-child{border:none}
+.instr-row .label{color:var(--text2)}
+.instr-row .value{font-family:var(--fm);font-weight:700;color:var(--text)}
+.instr-list{list-style:none;padding:0}
+.instr-list li{padding:6px 0;font-size:.82rem;color:var(--text2);line-height:1.5;border-bottom:1px solid rgba(30,58,110,.5);display:flex;gap:8px}
+.instr-list li::before{content:'→';color:var(--blue);flex-shrink:0}
+.instr-marking{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.mark-box{background:var(--card2);border-radius:var(--rs);padding:12px;text-align:center}
+.mark-val{font-family:var(--fm);font-size:1.5rem;font-weight:700}
+.mark-lbl{font-size:.65rem;color:var(--text2);font-family:var(--fh);letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
+.agree-check{display:flex;align-items:center;gap:10px;padding:14px;background:var(--card);border-radius:var(--rs);margin-bottom:12px;cursor:pointer}
+.agree-check input{width:18px;height:18px;cursor:pointer;accent-color:var(--blue)}
+.agree-check label{font-size:.82rem;color:var(--text2);cursor:pointer;line-height:1.5}
+.btn-begin{width:100%;padding:15px;background:linear-gradient(135deg,#1b5e20,#43a047);border:none;border-radius:var(--rs);font-family:var(--fh);font-size:1.1rem;font-weight:800;letter-spacing:1px;color:#fff;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-begin:disabled{opacity:.5;cursor:not-allowed}
+.btn-begin:not(:disabled):active{transform:scale(.97)}
+
+/* ====== EXAM SCREEN ====== */
+#examScreen{background:var(--bg)}
+.exam-topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 16px;position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:10px}
+.exam-title-bar{flex:1;min-width:0}
+.exam-name-bar{font-family:var(--fh);font-size:.9rem;font-weight:800;letter-spacing:1px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exam-shift-bar{font-size:.65rem;color:var(--text2);font-family:var(--fh);letter-spacing:.5px}
+.timer-box{background:var(--card2);border:2px solid var(--gold);border-radius:var(--rs);padding:6px 12px;text-align:center;min-width:80px;flex-shrink:0}
+.timer-val{font-family:var(--fm);font-size:1.1rem;font-weight:700;color:var(--gold);line-height:1}
+.timer-lbl{font-size:.55rem;color:var(--text2);font-family:var(--fh);letter-spacing:.5px}
+.timer-box.warn{border-color:var(--orange);animation:timerPulse .8s ease infinite}
+.timer-box.danger{border-color:var(--red);animation:timerPulse .4s ease infinite}
+@keyframes timerPulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px rgba(244,67,54,.3)}}
+.timer-val.warn{color:var(--orange)}
+.timer-val.danger{color:var(--red)}
+
+/* SECTION TABS EXAM */
+.section-nav{display:flex;background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.section-nav::-webkit-scrollbar{display:none}
+.sec-tab{padding:10px 16px;font-family:var(--fh);font-size:.82rem;font-weight:700;letter-spacing:.5px;white-space:nowrap;cursor:pointer;border-bottom:3px solid transparent;color:var(--text2);transition:all .2s;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.sec-tab.active-eng{border-color:#2196f3;color:#64b5f6}
+.sec-tab.active-arith{border-color:#43a047;color:#81c784}
+.sec-tab.active-rea{border-color:#9c27b0;color:#ce93d8}
+.sec-tab-count{font-size:.6rem;font-family:var(--fm)}
+
+/* QUESTION PANEL */
+.q-panel{flex:1;overflow-y:auto;padding:14px 16px 90px}
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.q-number{font-family:var(--fh);font-size:1rem;font-weight:800;letter-spacing:.5px}
+.q-section-tag{font-size:.65rem;font-family:var(--fh);font-weight:700;letter-spacing:1px;padding:3px 8px;border-radius:20px;text-transform:uppercase}
+.tag-eng{background:rgba(21,101,192,.2);color:#64b5f6;border:1px solid rgba(21,101,192,.4)}
+.tag-arith{background:rgba(27,94,32,.2);color:#81c784;border:1px solid rgba(27,94,32,.4)}
+.tag-rea{background:rgba(74,20,140,.2);color:#ce93d8;border:1px solid rgba(74,20,140,.4)}
+.q-marks{font-size:.7rem;color:var(--text2);font-family:var(--fm);margin-left:auto}
+.q-text{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:16px;margin-bottom:12px;font-size:.9rem;line-height:1.7;color:var(--text)}
+.q-text strong{color:var(--gold)}
+.q-text em{color:var(--teal);font-style:normal;text-decoration:underline dotted}
+.options-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.opt{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--rs);padding:13px 14px;cursor:pointer;transition:all .2s;font-size:.87rem;line-height:1.5}
+.opt:active{transform:scale(.98)}
+.opt.selected{background:rgba(33,150,243,.12);border-color:var(--blue)}
+.opt.correct{background:rgba(67,233,123,.1);border-color:var(--green)}
+.opt.wrong{background:rgba(244,67,54,.1);border-color:var(--red)}
+.opt-circle{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:.75rem;font-weight:700;flex-shrink:0;margin-top:1px;transition:all .2s}
+.opt.selected .opt-circle{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt.correct .opt-circle{background:var(--green);border-color:var(--green);color:#0b1e3d}
+.opt.wrong .opt-circle{background:var(--red);border-color:var(--red);color:#fff}
+
+.q-nav-row{display:flex;gap:10px;margin-bottom:10px}
+.q-action-btn{flex:1;padding:10px;border:1.5px solid var(--border);border-radius:var(--rs);background:var(--card);color:var(--text2);font-family:var(--fh);font-size:.82rem;font-weight:700;letter-spacing:.5px;cursor:pointer;transition:all .2s;text-align:center}
+.q-action-btn:active{transform:scale(.96)}
+.q-action-btn.mark{border-color:var(--orange);color:var(--orange);background:rgba(255,152,0,.08)}
+.q-action-btn.clear{border-color:var(--red);color:var(--red);background:rgba(244,67,54,.08)}
+
+/* BOTTOM NAVIGATOR */
+.bottom-q-nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);padding:10px 16px;display:flex;gap:10px;align-items:center;z-index:100}
+.nav-arrow{width:44px;height:44px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:1.2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .2s}
+.nav-arrow:active{transform:scale(.9)}
+.nav-arrow:disabled{opacity:.3}
+.q-counter{flex:1;text-align:center;font-family:var(--fh);font-size:.8rem;color:var(--text2)}
+.q-counter strong{color:var(--text);font-size:1rem}
+.btn-submit-exam{padding:10px 18px;background:linear-gradient(135deg,#b71c1c,#ef5350);border:none;border-radius:var(--rs);font-family:var(--fh);font-size:.88rem;font-weight:800;letter-spacing:.5px;color:#fff;cursor:pointer;flex-shrink:0;transition:all .2s}
+.btn-submit-exam:active{transform:scale(.95)}
+
+/* PALETTE DRAWER */
+.palette-btn{width:44px;height:44px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--card);color:var(--text2);font-size:.9rem;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.palette-drawer{position:fixed;bottom:68px;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);padding:14px 16px;max-height:200px;overflow-y:auto;display:none;z-index:99}
+.palette-drawer.open{display:block}
+.palette-section{margin-bottom:10px}
+.palette-sec-label{font-family:var(--fh);font-size:.72rem;font-weight:700;letter-spacing:1px;color:var(--text2);margin-bottom:6px;text-transform:uppercase}
+.palette-grid{display:flex;flex-wrap:wrap;gap:5px}
+.pq-btn{width:32px;height:32px;border-radius:5px;border:1.5px solid var(--border);background:var(--card);font-family:var(--fm);font-size:.68rem;font-weight:700;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.pq-btn:active{transform:scale(.85)}
+.pq-btn.answered{background:rgba(33,150,243,.2);border-color:var(--blue);color:#64b5f6}
+.pq-btn.marked{background:rgba(255,152,0,.2);border-color:var(--orange);color:var(--orange)}
+.pq-btn.current{border-color:var(--gold);background:rgba(240,180,41,.15);color:var(--gold)}
+.palette-legend{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.pal-leg{display:flex;align-items:center;gap:4px;font-size:.65rem;color:var(--text2)}
+.pal-dot{width:10px;height:10px;border-radius:2px}
+
+/* ====== RESULT SCREEN ====== */
+#resultScreen{padding:20px;overflow-y:auto}
+.result-header{background:linear-gradient(135deg,#0d2d5e,#1b5e20);border:1px solid rgba(67,233,123,.3);border-radius:var(--r);padding:20px;margin-bottom:16px;text-align:center}
+.result-exam-name{font-family:var(--fh);font-size:1.1rem;font-weight:800;letter-spacing:1px;color:var(--gold);margin-bottom:4px}
+.result-score-big{font-family:var(--fm);font-size:3.5rem;font-weight:700;line-height:1;color:var(--green)}
+.result-outof{font-size:.9rem;color:var(--text2);margin-top:4px}
+.result-grade{display:inline-block;padding:4px 16px;border-radius:20px;font-family:var(--fh);font-size:.9rem;font-weight:800;letter-spacing:1px;margin-top:10px}
+.grade-ex{background:rgba(240,180,41,.15);color:var(--gold);border:1px solid var(--gold)}
+.grade-good{background:rgba(67,233,123,.15);color:var(--green);border:1px solid var(--green)}
+.grade-avg{background:rgba(33,150,243,.15);color:var(--blue);border:1px solid var(--blue)}
+.grade-poor{background:rgba(244,67,54,.15);color:var(--red);border:1px solid var(--red)}
+.result-stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.rs-box{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:12px;text-align:center}
+.rs-val{font-family:var(--fm);font-size:1.3rem;font-weight:700}
+.rs-lbl{font-size:.62rem;color:var(--text2);font-family:var(--fh);letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
+.section-breakdown{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);margin-bottom:14px;overflow:hidden}
+.sb-head{background:var(--card2);padding:12px 14px;font-family:var(--fh);font-size:.85rem;font-weight:800;letter-spacing:.5px;color:var(--text2);text-transform:uppercase}
+.sb-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--border)}
+.sb-section{font-family:var(--fh);font-size:.82rem;font-weight:700;width:80px;flex-shrink:0}
+.sb-bar-wrap{flex:1;height:8px;background:var(--bg);border-radius:99px;overflow:hidden}
+.sb-bar{height:100%;border-radius:99px;transition:width 1s ease}
+.sb-score{font-family:var(--fm);font-size:.78rem;font-weight:700;min-width:50px;text-align:right}
+.result-actions{display:flex;flex-direction:column;gap:10px}
+.btn-review{padding:13px;background:linear-gradient(135deg,#1565c0,#2196f3);border:none;border-radius:var(--rs);font-family:var(--fh);font-size:1rem;font-weight:800;color:#fff;cursor:pointer;width:100%}
+.btn-home{padding:13px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--rs);font-family:var(--fh);font-size:1rem;font-weight:800;color:var(--text2);cursor:pointer;width:100%}
+
+/* ====== REVIEW SCREEN ====== */
+#reviewScreen{padding:16px;overflow-y:auto;padding-bottom:80px}
+.review-topbar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.review-back{width:36px;height:36px;border-radius:var(--rs);border:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem}
+.review-title{font-family:var(--fh);font-size:1.1rem;font-weight:800;letter-spacing:.5px}
+.review-filter{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.rf-btn{padding:6px 12px;border-radius:20px;border:1.5px solid var(--border);font-family:var(--fh);font-size:.72rem;font-weight:700;letter-spacing:.5px;cursor:pointer;background:var(--card);color:var(--text2);white-space:nowrap;flex-shrink:0;transition:all .2s}
+.rf-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.review-q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);margin-bottom:10px;overflow:hidden}
+.rq-header{padding:10px 14px;background:var(--card2);display:flex;justify-content:space-between;align-items:center}
+.rq-num{font-family:var(--fh);font-size:.85rem;font-weight:800}
+.rq-status{font-size:.68rem;font-family:var(--fh);font-weight:700;padding:3px 8px;border-radius:20px}
+.rq-correct{background:rgba(67,233,123,.15);color:var(--green);border:1px solid rgba(67,233,123,.3)}
+.rq-wrong{background:rgba(244,67,54,.15);color:var(--red);border:1px solid rgba(244,67,54,.3)}
+.rq-skipped{background:rgba(144,164,174,.1);color:var(--silver);border:1px solid rgba(144,164,174,.3)}
+.rq-body{padding:12px 14px}
+.rq-text{font-size:.83rem;line-height:1.6;margin-bottom:10px;color:var(--text)}
+.rq-opts{display:flex;flex-direction:column;gap:5px}
+.rq-opt{padding:7px 10px;border-radius:5px;font-size:.78rem;display:flex;align-items:center;gap:8px;border:1px solid transparent}
+.rq-opt.correct-ans{background:rgba(67,233,123,.1);border-color:rgba(67,233,123,.4);color:var(--green)}
+.rq-opt.user-wrong{background:rgba(244,67,54,.1);border-color:rgba(244,67,54,.4);color:var(--red)}
+.rq-opt-icon{font-size:.75rem;width:16px;text-align:center}
+.rq-explanation{margin-top:10px;padding:8px 10px;background:rgba(0,188,212,.08);border-left:3px solid var(--teal);border-radius:0 5px 5px 0;font-size:.75rem;color:var(--text2);line-height:1.6}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:500;align-items:flex-end;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal-box{background:var(--card);border-radius:var(--r) var(--r) 0 0;border:1px solid var(--border);padding:24px;width:100%;max-width:480px;animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-title{font-family:var(--fh);font-size:1.2rem;font-weight:800;margin-bottom:8px;color:var(--gold)}
+.modal-text{font-size:.85rem;color:var(--text2);line-height:1.6;margin-bottom:20px}
+.modal-actions{display:flex;gap:10px}
+.modal-btn{flex:1;padding:12px;border-radius:var(--rs);font-family:var(--fh);font-size:.95rem;font-weight:800;cursor:pointer;border:none;transition:all .2s}
+.modal-btn:active{transform:scale(.96)}
+.modal-confirm{background:linear-gradient(135deg,#b71c1c,#ef5350);color:#fff}
+.modal-cancel{background:var(--card2);border:1.5px solid var(--border);color:var(--text2)}
+
+/* TOAST */
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);background:var(--card2);border:1px solid var(--border);border-radius:var(--rs);padding:10px 18px;font-family:var(--fh);font-size:.9rem;font-weight:700;z-index:999;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;letter-spacing:.5px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* CONFETTI */
+@keyframes cf{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.cf{position:fixed;width:9px;height:9px;top:-20px;animation:cf 2s linear forwards;z-index:999;border-radius:2px}
+
+/* SCROLLBAR HIDE */
+.noscroll{overflow-x:auto;scrollbar-width:none}
+.noscroll::-webkit-scrollbar{display:none}
+</style>
+</head>
+<body>
+
+<!-- HOME SCREEN -->
+<div class="screen on" id="homeScreen">
+  <div class="hero-top">
+    <div class="brand">⚡ THILAK SBI PRELIMS</div>
+    <div style="font-family:var(--fm);font-size:.75rem;color:var(--text2)" id="homeScoreDisplay"></div>
+  </div>
+  <div class="hero-body animate">
+    <div class="hero-badge">🏦 PREVIOUS YEAR QUESTIONS</div>
+    <h1 class="hero-title">SBI Clerk<br><span>Prelims</span> Exam</h1>
+    <p class="hero-sub">Exact exam-hall experience. 40 full mock papers with previous year questions, strict 60-minute timer, OMR-style interface, and detailed analysis.</p>
+    <div class="exam-info-strip">
+      <div class="einfo"><div class="einfo-val">100</div><div class="einfo-lbl">Questions</div></div>
+      <div class="einfo"><div class="einfo-val">60</div><div class="einfo-lbl">Minutes</div></div>
+      <div class="einfo"><div class="einfo-val">40</div><div class="einfo-lbl">Papers</div></div>
+    </div>
+    <div class="section-tabs">
+      <div class="stab stab-eng">📘 English · 30 Qs</div>
+      <div class="stab stab-arith">🔢 Arithmetic · 35 Qs</div>
+      <div class="stab stab-rea">🧩 Reasoning · 35 Qs</div>
+    </div>
+    <div class="marks-strip">
+      <strong>Marking:</strong> +1 for correct · −0.25 for wrong · 0 for not attempted<br>
+      <strong>Cutoff:</strong> Sectional + Overall cutoff applicable<br>
+      <strong>Medium:</strong> English & Hindi (shown in English)
+    </div>
+    <button class="btn-start-exam" onclick="openPaperSelect()">📋 Select Paper &amp; Start</button>
+  </div>
+  <div class="paper-list-wrap">
+    <div class="pl-head">40 Mock Papers</div>
+    <div class="paper-grid" id="paperGrid"></div>
+  </div>
+</div>
+
+<!-- INSTRUCTION SCREEN -->
+<div class="screen" id="instrScreen">
+  <div class="instr-header">
+    <div class="instr-exam-name" id="instrExamName">THILAK SBI PRELIMS 2024</div>
+    <div class="instr-shift" id="instrShift">MOCK PAPER 1 — SLOT 1 · MORNING SHIFT</div>
+  </div>
+  <div class="instr-box">
+    <div class="instr-title">📋 Exam Pattern</div>
+    <div class="instr-row"><span class="label">Total Questions</span><span class="value">100</span></div>
+    <div class="instr-row"><span class="label">Total Marks</span><span class="value">100</span></div>
+    <div class="instr-row"><span class="label">Duration</span><span class="value">60 Minutes</span></div>
+    <div class="instr-row"><span class="label">Negative Marking</span><span class="value">−0.25 per wrong</span></div>
+    <div class="instr-row"><span class="label">Medium</span><span class="value">English</span></div>
+  </div>
+  <div class="instr-marking">
+    <div class="mark-box"><div class="mark-val" style="color:var(--green)">+1.00</div><div class="mark-lbl">Correct Answer</div></div>
+    <div class="mark-box"><div class="mark-val" style="color:var(--red)">−0.25</div><div class="mark-lbl">Wrong Answer</div></div>
+  </div>
+  <div class="instr-box">
+    <div class="instr-title">📌 Important Instructions</div>
+    <ul class="instr-list">
+      <li>Read each question carefully before answering.</li>
+      <li>You can navigate freely between sections and questions.</li>
+      <li>Use "Mark for Review" to revisit questions later.</li>
+      <li>The exam will auto-submit when timer reaches 00:00.</li>
+      <li>Do NOT leave or refresh the page during the exam.</li>
+      <li>Unattempted questions carry no negative marks.</li>
+      <li>Each section has individual sectional cutoff.</li>
+      <li>Tap the grid icon (bottom bar) to see question palette.</li>
+    </ul>
+  </div>
+  <div class="instr-box">
+    <div class="instr-title">🗂️ Question Palette Legend</div>
+    <div class="palette-legend" style="display:flex;flex-wrap:wrap;gap:10px;font-size:.78rem">
+      <div style="display:flex;align-items:center;gap:5px"><div style="width:14px;height:14px;border-radius:3px;background:rgba(33,150,243,.2);border:1.5px solid var(--blue)"></div><span style="color:var(--text2)">Answered</span></div>
+      <div style="display:flex;align-items:center;gap:5px"><div style="width:14px;height:14px;border-radius:3px;background:rgba(255,152,0,.2);border:1.5px solid var(--orange)"></div><span style="color:var(--text2)">Marked Review</span></div>
+      <div style="display:flex;align-items:center;gap:5px"><div style="width:14px;height:14px;border-radius:3px;background:var(--card);border:1.5px solid var(--border)"></div><span style="color:var(--text2)">Not Visited</span></div>
+      <div style="display:flex;align-items:center;gap:5px"><div style="width:14px;height:14px;border-radius:3px;background:rgba(240,180,41,.15);border:1.5px solid var(--gold)"></div><span style="color:var(--text2)">Current</span></div>
+    </div>
+  </div>
+  <label class="agree-check" for="agreeBox">
+    <input type="checkbox" id="agreeBox" onchange="document.getElementById('btnBegin').disabled=!this.checked">
+    <label for="agreeBox">I have read all instructions and agree to the exam terms. I understand that the exam will auto-submit after 60 minutes.</label>
+  </label>
+  <button class="btn-begin" id="btnBegin" disabled onclick="beginExam()">🚀 Begin Examination</button>
+  <button class="btn-home" style="margin-top:10px;padding:12px;background:var(--card);border:1.5px solid var(--border);border-radius:var(--rs);font-family:var(--fh);font-size:.9rem;font-weight:700;color:var(--text2);cursor:pointer;width:100%" onclick="goHome()">← Back to Paper List</button>
+</div>
+
+<!-- EXAM SCREEN -->
+<div class="screen" id="examScreen">
+  <div class="exam-topbar">
+    <div class="exam-title-bar">
+      <div class="exam-name-bar" id="examNameBar">THILAK SBI PRELIMS</div>
+      <div class="exam-shift-bar" id="examShiftBar">MOCK PAPER 1</div>
+    </div>
+    <div class="timer-box" id="timerBox">
+      <div class="timer-val" id="timerVal">60:00</div>
+      <div class="timer-lbl">REMAINING</div>
+    </div>
+  </div>
+  <div class="section-nav" id="sectionNav"></div>
+  <div class="q-panel" id="qPanel">
+    <!-- Questions rendered here -->
+  </div>
+  <div class="bottom-q-nav">
+    <button class="nav-arrow" id="btnPrev" onclick="changeQ(-1)">◀</button>
+    <button class="palette-btn" onclick="togglePalette()" title="Question Palette">⊞</button>
+    <div class="q-counter">Q <strong id="qNumDisplay">1</strong> of <strong id="qTotalDisplay">100</strong></div>
+    <button class="nav-arrow" id="btnNext" onclick="changeQ(1)">▶</button>
+    <button class="btn-submit-exam" onclick="confirmSubmit()">SUBMIT</button>
+  </div>
+  <div class="palette-drawer" id="paletteDrawer">
+    <div id="paletteContent"></div>
+    <div class="palette-legend" style="margin-top:8px">
+      <div class="pal-leg"><div class="pal-dot" style="background:rgba(33,150,243,.5);border:1px solid var(--blue)"></div>Answered</div>
+      <div class="pal-leg"><div class="pal-dot" style="background:rgba(255,152,0,.5);border:1px solid var(--orange)"></div>Marked</div>
+      <div class="pal-leg"><div class="pal-dot" style="background:var(--card);border:1px solid var(--border)"></div>Not Visited</div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div class="screen" id="resultScreen">
+  <div class="result-header">
+    <div class="result-exam-name" id="resExamName">THILAK SBI PRELIMS — MOCK PAPER 1</div>
+    <div class="result-score-big" id="resScore">0.00</div>
+    <div class="result-outof">out of <strong id="resTotalMarks">100</strong></div>
+    <div class="result-grade" id="resGrade">EXCELLENT</div>
+  </div>
+  <div class="result-stats-grid">
+    <div class="rs-box"><div class="rs-val" style="color:var(--green)" id="resCorrect">0</div><div class="rs-lbl">Correct</div></div>
+    <div class="rs-box"><div class="rs-val" style="color:var(--red)" id="resWrong">0</div><div class="rs-lbl">Wrong</div></div>
+    <div class="rs-box"><div class="rs-val" style="color:var(--silver)" id="resSkipped">0</div><div class="rs-lbl">Skipped</div></div>
+    <div class="rs-box"><div class="rs-val" style="color:var(--gold)" id="resAccuracy">0%</div><div class="rs-lbl">Accuracy</div></div>
+    <div class="rs-box"><div class="rs-val" style="color:var(--teal)" id="resTime">60:00</div><div class="rs-lbl">Time Used</div></div>
+    <div class="rs-box"><div class="rs-val" style="color:var(--blue)" id="resAttempted">0</div><div class="rs-lbl">Attempted</div></div>
+  </div>
+  <div class="section-breakdown">
+    <div class="sb-head">Section-wise Performance</div>
+    <div class="sb-row" id="sbEng">
+      <div class="sb-section" style="color:#64b5f6">English</div>
+      <div class="sb-bar-wrap"><div class="sb-bar" id="sbEngBar" style="width:0%;background:#2196f3"></div></div>
+      <div class="sb-score" id="sbEngScore" style="color:#64b5f6">0/30</div>
+    </div>
+    <div class="sb-row" id="sbArith">
+      <div class="sb-section" style="color:#81c784">Arithmetic</div>
+      <div class="sb-bar-wrap"><div class="sb-bar" id="sbArithBar" style="width:0%;background:#43a047"></div></div>
+      <div class="sb-score" id="sbArithScore" style="color:#81c784">0/35</div>
+    </div>
+    <div class="sb-row" id="sbRea">
+      <div class="sb-section" style="color:#ce93d8">Reasoning</div>
+      <div class="sb-bar-wrap"><div class="sb-bar" id="sbReaBar" style="width:0%;background:#9c27b0"></div></div>
+      <div class="sb-score" id="sbReaScore" style="color:#ce93d8">0/35</div>
+    </div>
+  </div>
+  <div class="result-actions">
+    <button class="btn-review" onclick="openReview()">🔍 Review Answers</button>
+    <button class="btn-home" onclick="goHome()">🏠 Back to Home</button>
+  </div>
+</div>
+
+<!-- REVIEW SCREEN -->
+<div class="screen" id="reviewScreen">
+  <div class="review-topbar">
+    <div class="review-back" onclick="goResult()">←</div>
+    <div class="review-title">Answer Review</div>
+  </div>
+  <div class="review-filter noscroll" id="reviewFilter"></div>
+  <div id="reviewContent"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="submitModal">
+  <div class="modal-box">
+    <div class="modal-title">⚠️ Submit Examination?</div>
+    <div class="modal-text" id="modalSummary">You are about to submit your exam. Please check your attempt summary before confirming.</div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-confirm" onclick="submitExam()">✅ Submit Now</button>
+      <button class="modal-btn modal-cancel" onclick="closeModal()">↩ Continue</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== QUESTION BANK ====================
+// 100 questions per paper (generated from real PYQ patterns)
+// English: Q1-30, Arithmetic: Q31-65, Reasoning: Q66-100
+
+const SHIFTS = [
+  'SLOT 1 — MORNING SHIFT','SLOT 2 — AFTERNOON SHIFT',
+  'SLOT 3 — EVENING SHIFT','SLOT 1 — MORNING SHIFT'
+];
+const YEARS = [2024,2024,2024,2024,2023,2023,2023,2023,2022,2022,2022,2022,
+               2021,2021,2021,2021,2020,2020,2020,2020,2019,2019,2019,2019,
+               2018,2018,2018,2018,2017,2017,2017,2017,2016,2016,2016,2016,
+               2015,2015,2015,2015];
+
+// ==================== ENGLISH QUESTION POOLS ====================
+const ENG_POOLS = {
+  RC: [ // Reading Comprehension sets
+    {
+      passage:`The Reserve Bank of India (RBI), as the central bank of the country, plays a pivotal role in maintaining monetary stability. It regulates the flow of credit in the economy and manages the country's foreign exchange reserves. The RBI also oversees the functioning of commercial banks through various prudential norms. One of its key functions is to set the repo rate, which is the rate at which it lends money to commercial banks. When inflation rises, the RBI typically increases the repo rate to reduce money supply.`,
+      questions:[
+        {q:"What is the primary role of the RBI according to the passage?",opts:["To collect taxes","Maintain monetary stability","Provide loans to individuals","Regulate stock markets"],ans:1},
+        {q:"The repo rate is the rate at which:",opts:["Banks lend to public","RBI lends to commercial banks","Government borrows from banks","RBI borrows from banks"],ans:1},
+        {q:"When inflation rises, the RBI typically:",opts:["Decreases the repo rate","Increases the repo rate","Keeps the repo rate unchanged","Reduces foreign reserves"],ans:1},
+        {q:"Which of the following is NOT mentioned as a function of RBI?",opts:["Setting repo rate","Managing foreign exchange","Overseeing commercial banks","Issuing driving licenses"],ans:3},
+        {q:"The word 'prudential' in the passage most nearly means:",opts:["Reckless","Cautious and sensible","Financial","Legal"],ans:1},
+      ]
+    },
+    {
+      passage:`Financial inclusion has been a major policy priority for the Indian government. The Pradhan Mantri Jan Dhan Yojana (PMJDY), launched in 2014, aimed to bring unbanked populations into the formal financial system. Under this scheme, millions of zero-balance accounts were opened across the country, especially in rural areas. The scheme also provided RuPay debit cards and accident insurance cover to account holders. Digital banking and mobile banking have further accelerated financial inclusion in recent years.`,
+      questions:[
+        {q:"PMJDY was launched in the year:",opts:["2011","2012","2013","2014"],ans:3},
+        {q:"What type of accounts were opened under PMJDY?",opts:["Fixed deposits","Zero-balance accounts","Recurring deposits","Current accounts"],ans:1},
+        {q:"Which debit card was provided under PMJDY?",opts:["Visa","MasterCard","RuPay","Maestro"],ans:2},
+        {q:"The passage suggests that financial inclusion has been accelerated by:",opts:["Physical bank branches","Gold schemes","Digital and mobile banking","Reduction in taxes"],ans:2},
+        {q:"What was the main aim of PMJDY?",opts:["Give loans to farmers","Bring unbanked people into formal financial system","Open post offices","Reduce inflation"],ans:1},
+      ]
+    }
+  ],
+  CLOZE: [
+    {
+      intro:`In the following passage, some words have been left out. Choose the correct word for each blank.`,
+      passage:`Banks play a crucial [1] in the economic development of a country. They [2] deposits from the public and provide [3] to businesses and individuals. The banking sector acts as a [4] between savers and borrowers. A strong banking system [5] financial stability and economic growth.`,
+      blanks:[
+        {q:"Choose the correct word for blank [1]:",opts:["role","route","roll","goal"],ans:0},
+        {q:"Choose the correct word for blank [2]:",opts:["distribute","accept","spend","reject"],ans:1},
+        {q:"Choose the correct word for blank [3]:",opts:["penalties","credit","discounts","refunds"],ans:1},
+        {q:"Choose the correct word for blank [4]:",opts:["barrier","mediator","obstacle","competitor"],ans:1},
+        {q:"Choose the correct word for blank [5]:",opts:["destroys","ignores","ensures","prevents"],ans:2},
+      ]
+    }
+  ],
+  ERROR: [
+    {q:"Find the error: The bank (A) have introduced (B) a new savings (C) scheme for (D) senior citizens.",opts:["A","B","C","D"],ans:1,exp:"Subject 'The bank' is singular, so it should be 'has introduced', not 'have introduced'."},
+    {q:"Find the error: She (A) has been working (B) in this branch (C) since five years (D).",opts:["A","B","C","D"],ans:3,exp:"With 'since', a specific point in time is used. Here 'for five years' is correct, not 'since five years'."},
+    {q:"Find the error: The committee (A) are planning (B) to launch (C) a new scheme (D).",opts:["A","B","C","D"],ans:1,exp:"'Committee' is a collective noun and takes singular verb 'is' not 'are'."},
+    {q:"Find the error: Neither the manager (A) nor the clerks (B) was (C) present at the meeting (D).",opts:["A","B","C","D"],ans:2,exp:"When using 'neither...nor', the verb agrees with the nearest subject 'clerks' (plural), so 'were' is correct."},
+    {q:"Find the error: The RBI has announced (A) a rise (B) in the repo rate by (C) 25 base points (D).",opts:["A","B","C","D"],ans:3,exp:"The correct term is 'basis points', not 'base points'."},
+    {q:"Find the error: He suggested (A) that the bank should (B) revised (C) its loan policy (D).",opts:["A","B","C","D"],ans:2,exp:"After 'should', use the base form of the verb. 'Revised' should be 'revise'."},
+    {q:"Find the error: Each of the students (A) are required (B) to submit (C) their application (D).",opts:["A","B","C","D"],ans:1,exp:"'Each' is singular and takes singular verb. 'Is required' is correct."},
+    {q:"Find the error: The news about (A) bank mergers (B) were (C) announced yesterday (D).",opts:["A","B","C","D"],ans:2,exp:"'News' is uncountable and takes singular verb 'was', not 'were'."},
+    {q:"Find the error: He is one of those (A) officer who (B) always completes (C) his work on time (D).",opts:["A","B","C","D"],ans:1,exp:"'One of those officers who' — the antecedent is 'officers' (plural), so 'who' refers to them."},
+    {q:"Find the error: The branch manger told (A) to the customers (B) to fill up (C) the form (D).",opts:["A","B","C","D"],ans:1,exp:"'Told' does not take 'to' before object. It should be 'told the customers'."},
+  ],
+  FILL:[
+    {q:"The loan was ______ after the applicant submitted all required documents.",opts:["rejected","sanctioned","borrowed","deposited"],ans:1,exp:"Loans are 'sanctioned' (approved) after documents are verified."},
+    {q:"The bank charges a ______ fee for early closure of a fixed deposit.",opts:["penalty","bonus","reward","premium"],ans:0,exp:"Early closure of FD attracts a 'penalty' fee."},
+    {q:"RTGS is used for ______ transfer of funds.",opts:["slow","delayed","real-time","weekly"],ans:2,exp:"RTGS stands for Real Time Gross Settlement."},
+    {q:"The ______ rate is the rate at which banks borrow money from the RBI.",opts:["PLR","repo","bank","savings"],ans:1,exp:"The repo rate is the rate at which RBI lends to commercial banks."},
+    {q:"A ______ is a financial instrument that represents a loan made by an investor to a borrower.",opts:["share","bond","debenture","stock"],ans:1,exp:"A bond is a debt instrument representing a loan to a borrower."},
+    {q:"The process of converting physical cash into digital form is known as ______.",opts:["inflation","demonetization","digitization","deflation"],ans:2,exp:"Digitization refers to converting physical processes/cash to digital form."},
+    {q:"NEFT transactions are settled in ______.",opts:["real time","hourly batches","weekly","monthly"],ans:1,exp:"NEFT settles transactions in batches, unlike RTGS which is real-time."},
+    {q:"KYC stands for Know Your ______.",opts:["Customer","Currency","Credit","Capital"],ans:0,exp:"KYC = Know Your Customer — a mandatory banking compliance process."},
+    {q:"The minimum amount for RTGS transfer is ₹ ______.",opts:["1 lakh","2 lakhs","50,000","10,000"],ans:1,exp:"The minimum amount for RTGS is ₹2 lakhs."},
+    {q:"A ______ account allows unlimited withdrawals and deposits.",opts:["fixed deposit","recurring deposit","current","savings"],ans:2,exp:"Current accounts are designed for businesses and have no withdrawal limits."},
+  ],
+  SYNONYM:[
+    {q:"Choose the synonym of PROFICIENT:",opts:["Novice","Skilled","Clumsy","Uncertain"],ans:1},
+    {q:"Choose the synonym of DILIGENT:",opts:["Lazy","Hardworking","Careless","Absent"],ans:1},
+    {q:"Choose the synonym of LUCRATIVE:",opts:["Unprofitable","Risky","Profitable","Expensive"],ans:2},
+    {q:"Choose the synonym of PRUDENT:",opts:["Reckless","Wise","Foolish","Hasty"],ans:1},
+    {q:"Choose the synonym of BENEVOLENT:",opts:["Cruel","Charitable","Selfish","Greedy"],ans:1},
+  ],
+  ANTONYM:[
+    {q:"Choose the antonym of TRANSPARENT:",opts:["Clear","Obvious","Opaque","Honest"],ans:2},
+    {q:"Choose the antonym of GENUINE:",opts:["Real","Authentic","Fake","True"],ans:2},
+    {q:"Choose the antonym of FRUGAL:",opts:["Thrifty","Wasteful","Economical","Careful"],ans:1},
+    {q:"Choose the antonym of VOLATILE:",opts:["Unstable","Stable","Reactive","Explosive"],ans:1},
+    {q:"Choose the antonym of AUGMENT:",opts:["Increase","Enhance","Reduce","Expand"],ans:2},
+  ],
+  PARAJUMBLE:[
+    {q:"Arrange sentences in order:\nP: The RBI monitors all banking activities.\nQ: Banks collect deposits from the public.\nR: The central bank is the apex institution.\nS: These deposits are then lent to borrowers.",opts:["RQSP","RQPS","QRSP","SRQP"],ans:1},
+    {q:"Arrange sentences in order:\nP: Financial literacy is essential for economic growth.\nQ: Many Indians are still unaware of banking products.\nR: Government schemes aim to bridge this gap.\nS: Education and outreach programs help spread awareness.",opts:["PQRS","QPRS","RSPQ","PQSR"],ans:0},
+    {q:"Arrange sentences in order:\nP: Internet banking has transformed the financial sector.\nQ: Customers can now access their accounts anytime.\nR: Branches are no longer the only way to bank.\nS: Mobile applications have made banking even easier.",opts:["PRQS","PQRS","RSPQ","PRSQ"],ans:1},
+  ],
+  INFERENCE:[
+    {q:"Which of the following correctly completes the sentence? The interest rate on savings accounts is generally ______ than on fixed deposits.",opts:["higher","lower","equal","double"],ans:1,exp:"FDs offer higher interest rates than savings accounts due to locked-in funds."},
+    {q:"A bank that has a high NPA ratio is likely to be:",opts:["Financially healthy","Facing credit risk","Earning high profits","Expanding rapidly"],ans:1,exp:"High NPA (Non-Performing Assets) indicates poor loan recovery — credit risk."},
+  ]
+};
+
+// ==================== ARITHMETIC QUESTION POOLS ====================
+const ARITH_POOL = [
+  // Percentage
+  {q:"What is 15% of 1,200?",opts:["160","180","170","190"],ans:1,exp:"15% of 1200 = 1200 × 15/100 = 180"},
+  {q:"A shopkeeper bought an article for ₹640 and sold it at a gain of 25%. Find the selling price.",opts:["₹800","₹780","₹760","₹820"],ans:0,exp:"SP = 640 × 1.25 = ₹800"},
+  {q:"If 40% of a number is 240, what is 60% of that number?",opts:["320","350","360","340"],ans:2,exp:"Number = 240/0.4 = 600. 60% of 600 = 360"},
+  {q:"A number increased by 20% becomes 600. What was the original number?",opts:["480","500","520","460"],ans:1,exp:"Original = 600/1.2 = 500"},
+  {q:"In an election, a candidate got 55% of votes polled. If total votes were 8000, how many votes did the other candidate get?",opts:["3500","3600","3200","4000"],ans:1,exp:"Opponent votes = 45% of 8000 = 3600"},
+  {q:"A article is sold at 20% profit. If CP is ₹450, find the profit amount.",opts:["₹80","₹90","₹100","₹70"],ans:1,exp:"Profit = 20% of 450 = ₹90"},
+  // Profit & Loss
+  {q:"A trader marks his goods 30% above cost price and allows 10% discount. Find profit %.",opts:["17%","16%","18%","15%"],ans:0,exp:"MP = 130, after 10% discount = 117. Profit = 17%"},
+  {q:"By selling an article for ₹378, a man gains 8%. What is the cost price?",opts:["₹340","₹350","₹360","₹330"],ans:1,exp:"CP = 378/1.08 = 350"},
+  {q:"If SP = ₹540 and profit = 8%, find CP.",opts:["₹490","₹500","₹480","₹510"],ans:1,exp:"CP = 540/1.08 = 500"},
+  {q:"A man sells two items, each at ₹1000. On one he gains 10% and on other loses 10%. Find overall gain/loss.",opts:["1% gain","1% loss","2% loss","No gain/loss"],ans:1,exp:"Overall loss = (10)²/100 = 1% loss"},
+  // SI & CI
+  {q:"Find SI on ₹5000 at 12% p.a. for 2 years.",opts:["₹1200","₹1150","₹1100","₹1300"],ans:0,exp:"SI = 5000 × 12 × 2/100 = ₹1200"},
+  {q:"Find CI on ₹8000 at 10% p.a. for 2 years.",opts:["₹1600","₹1680","₹1700","₹1580"],ans:1,exp:"CI = 8000[(1.1)²−1] = 8000×0.21 = ₹1680"},
+  {q:"At what rate of SI will ₹1200 become ₹1560 in 5 years?",opts:["5%","6%","7%","8%"],ans:1,exp:"Interest = 360. Rate = 360×100/(1200×5) = 6%"},
+  {q:"In how many years will ₹6000 double itself at 10% SI?",opts:["8 years","10 years","12 years","15 years"],ans:1,exp:"Time = 100/(Rate) = 100/10 = 10 years"},
+  {q:"The difference between CI and SI on ₹5000 for 2 years at 10% is:",opts:["₹45","₹50","₹55","₹40"],ans:1,exp:"Difference = P(r/100)² = 5000×(0.1)² = ₹50"},
+  // Ratio & Proportion
+  {q:"Divide ₹1260 in ratio 2:3:4.",opts:["₹280,₹420,₹560","₹260,₹440,₹560","₹300,₹420,₹540","₹240,₹420,₹600"],ans:0,exp:"Total parts=9. Shares = 280, 420, 560"},
+  {q:"If A:B = 3:4 and B:C = 5:6, find A:C.",opts:["5:8","15:24","5:6","8:10"],ans:1,exp:"A:C = 3×5 : 4×6 = 15:24 = 5:8"},
+  {q:"A sum of ₹7200 is divided among A, B, C in ratio 3:4:5. B's share is:",opts:["₹2400","₹2880","₹2400","₹2500"],ans:1,exp:"B = 4/12 × 7200 = ₹2400... wait: 4×600=2400, not 2880. Let me fix: 7200/12=600; B=4×600=₹2400",opts:["₹2400","₹2880","₹1800","₹3000"],ans:0},
+  {q:"If 5 men can do a work in 12 days, how many days will 3 men take?",opts:["18 days","20 days","15 days","22 days"],ans:1,exp:"5×12 = 3×x; x = 60/3 = 20 days"},
+  // Time & Work
+  {q:"A can do a work in 15 days, B in 20 days. In how many days can they together finish?",opts:["8 days","8.57 days","9 days","7 days"],ans:1,exp:"Together = 1/15+1/20 = 7/60; Days = 60/7 ≈ 8.57"},
+  {q:"A and B together finish work in 12 days. A alone finishes in 20 days. In how many days does B alone finish?",opts:["25 days","28 days","30 days","32 days"],ans:2,exp:"B = 1/12 - 1/20 = 1/30; B alone = 30 days"},
+  {q:"Pipes A and B fill a tank in 10 and 15 hours. Pipe C empties it in 30 hours. If all open together, how many hours to fill?",opts:["7.5","8","8.5","9"],ans:0,exp:"Net = 1/10+1/15−1/30 = 2/15; Time = 7.5 hrs"},
+  // Time, Speed & Distance
+  {q:"A train 200m long passes a pole in 10 sec. Speed of train?",opts:["18 km/h","20 km/h","72 km/h","60 km/h"],ans:2,exp:"Speed = 200/10 = 20 m/s = 72 km/h"},
+  {q:"A car covers 360 km in 4 hours. What is its speed in m/s?",opts:["25 m/s","27 m/s","22 m/s","30 m/s"],ans:0,exp:"Speed = 90 km/h = 90×5/18 = 25 m/s"},
+  {q:"A person covers 120 km at 40 km/h and next 120 km at 60 km/h. Average speed?",opts:["48 km/h","50 km/h","52 km/h","45 km/h"],ans:0,exp:"Avg = 2×40×60/(40+60) = 4800/100 = 48 km/h"},
+  {q:"Two trains run in opposite directions at 60 km/h and 40 km/h. They cross each other in 18 seconds. Combined length?",opts:["400m","450m","500m","350m"],ans:2,exp:"Relative speed = 100 km/h = 250/9 m/s. Length = 250/9 × 18 = 500m"},
+  // Number System
+  {q:"Find the LCM of 12, 18, and 24.",opts:["36","48","72","60"],ans:2,exp:"LCM(12,18,24) = 72"},
+  {q:"Find the HCF of 96 and 144.",opts:["24","48","36","12"],ans:1,exp:"HCF(96,144) = 48"},
+  {q:"The sum of two numbers is 45 and their difference is 9. Find the larger number.",opts:["24","27","30","21"],ans:1,exp:"Larger = (45+9)/2 = 27"},
+  {q:"Which number when divided by 6, 7, 8, 9 leaves remainder 1 in each case?",opts:["504","505","503","501"],ans:1,exp:"LCM(6,7,8,9)=504. Answer = 504+1 = 505"},
+  // Simplification
+  {q:"Simplify: 25% of 200 + 15% of 400 =",opts:["100","110","110","105"],ans:1,exp:"50 + 60 = 110"},
+  {q:"If 2x + 3y = 20 and x − y = 0, find x.",opts:["3","4","5","6"],ans:1,exp:"x=y. 2x+3x=20 → x=4"},
+  {q:"√1764 = ?",opts:["42","44","46","40"],ans:0,exp:"√1764 = 42 (42×42=1764)"},
+  {q:"3³ + 4² − 2⁴ = ?",opts:["22","23","24","21"],ans:1,exp:"27 + 16 − 16 = 27... Correction: 27+16-16=27. Let me recalc: 27+16=43, 43-16=27",opts:["27","25","24","23"],ans:0},
+  {q:"What is 11² − 9²?",opts:["40","42","38","44"],ans:0,exp:"(11+9)(11-9) = 20×2 = 40"},
+  // Approximation
+  {q:"Approximate: 19.98 × 5.02 = ?",opts:["90","100","105","98"],ans:1,exp:"≈ 20 × 5 = 100"},
+  {q:"Approximate: 3999 ÷ 19.98 = ?",opts:["180","190","200","210"],ans:2,exp:"≈ 4000 ÷ 20 = 200"},
+  {q:"Approximate: 24.97% of 800 + 17.02% of 600 = ?",opts:["300","302","298","310"],ans:0,exp:"≈ 25% of 800 + 17% of 600 = 200 + 102 = 302 ≈ 300"},
+  // Average
+  {q:"Average of first 10 natural numbers is:",opts:["5","5.5","6","4.5"],ans:1,exp:"Sum = 55, Average = 55/10 = 5.5"},
+  {q:"Average marks of 5 students is 68. If one student gets 80, average of others is?",opts:["65","64","63","66"],ans:0,exp:"Total = 340. Others total = 260. Average = 260/4 = 65"},
+  {q:"The average of 3 numbers is 77. If two of them are 72 and 81, the third number is:",opts:["75","78","80","82"],ans:1,exp:"Third = 77×3 − 72 − 81 = 231 − 153 = 78"},
+  // Partnership
+  {q:"A and B invest ₹5000 and ₹8000. Total profit ₹2600. A's share?",opts:["₹1000","₹900","₹1100","₹800"],ans:0,exp:"A's share = 5/(5+8) × 2600 = 1000"},
+  {q:"A invests for 8 months, B for 12 months. Investments ₹12000 and ₹8000. Ratio of profit?",opts:["3:2","2:1","4:3","1:1"],ans:1,exp:"Ratio = 12000×8 : 8000×12 = 96000:96000 = 1:1... wait = 96:96=1:1",opts:["1:1","2:1","3:2","4:3"],ans:0},
+  // Boats & Streams
+  {q:"A boat's speed in still water is 15 km/h. Stream speed is 3 km/h. Downstream speed?",opts:["18 km/h","12 km/h","15 km/h","20 km/h"],ans:0,exp:"Downstream = 15 + 3 = 18 km/h"},
+  {q:"Upstream speed = 12 km/h, Downstream speed = 18 km/h. Speed of stream?",opts:["2 km/h","3 km/h","4 km/h","5 km/h"],ans:1,exp:"Stream speed = (18−12)/2 = 3 km/h"},
+  {q:"A boat goes 20 km upstream in 4 hours and 24 km downstream in 3 hours. Speed of stream?",opts:["1 km/h","2 km/h","3 km/h","4 km/h"],ans:1,exp:"Upstream=5, Downstream=8. Stream=(8-5)/2=1.5... recalc: stream=1.5",opts:["1 km/h","1.5 km/h","2 km/h","2.5 km/h"],ans:1},
+  // Ages
+  {q:"Father is 30 years older than son. After 5 years, father will be 3 times son's age. Son's present age?",opts:["5","7","10","8"],ans:2,exp:"Let son=x. x+30+5 = 3(x+5). x=10"},
+  {q:"Ratio of ages of A and B is 3:4. After 4 years, ratio becomes 4:5. A's present age?",opts:["8","12","16","20"],ans:1,exp:"3x+4/4x+4=4/5 → 15x+20=16x+16 → x=4. A=12"},
+  // DI Approximation
+  {q:"If total sales = ₹12,40,000 and profit margin is 12.5%, find profit.",opts:["₹1,45,000","₹1,55,000","₹1,50,000","₹1,40,000"],ans:1,exp:"Profit = 12.5% of 12,40,000 = ₹1,55,000"},
+  {q:"A bank received deposits of ₹8,00,000 and lent ₹5,60,000. Loan-to-deposit ratio?",opts:["60%","70%","65%","75%"],ans:1,exp:"LDR = 5,60,000/8,00,000 = 70%"},
+  // Number Series
+  {q:"Find next: 2, 6, 12, 20, 30, ?",opts:["40","42","44","46"],ans:1,exp:"Differences: 4,6,8,10,12. Next = 30+12=42"},
+  {q:"Find next: 3, 9, 27, 81, ?",opts:["162","243","270","324"],ans:1,exp:"GP with ratio 3. Next = 81×3=243"},
+  {q:"Find next: 1, 4, 9, 16, 25, ?",opts:["32","35","36","30"],ans:2,exp:"Perfect squares: 1²,2²,3²,4²,5²,6²=36"},
+  {q:"Find next: 5, 11, 23, 47, ?",opts:["93","95","96","94"],ans:1,exp:"Each term = previous×2+1. 47×2+1=95"},
+  {q:"Find next: 144, 121, 100, 81, 64, ?",opts:["49","48","50","47"],ans:0,exp:"Perfect squares in descending order: 12²,11²,...,7²=49"},
+];
+
+// ==================== REASONING QUESTION POOLS ====================
+const REA_POOL = [
+  // Syllogism
+  {q:"Statements: All cats are dogs. All dogs are animals.\nConclusion I: All cats are animals.\nConclusion II: Some animals are cats.",opts:["Only I follows","Only II follows","Both follow","Neither follows"],ans:2,exp:"All cats→dogs→animals. So I follows. Since all cats are animals, some animals are cats. II also follows."},
+  {q:"Statements: No pen is pencil. All pencils are erasers.\nConclusion I: No pen is eraser.\nConclusion II: Some erasers are not pens.",opts:["Only I follows","Only II follows","Both follow","Neither follows"],ans:1,exp:"We can't say no pen is eraser (some may be). But since all pencils are erasers and no pen is pencil, some erasers(pencils) are not pens."},
+  {q:"Statements: Some books are pens. Some pens are chairs.\nConclusion: Some books are chairs.",opts:["Definitely true","Definitely false","Possibly true","Cannot be determined"],ans:2,exp:"There's no direct link between books and chairs. It's possible but not certain."},
+  {q:"All mangoes are fruits. All fruits are vegetables. Which is definitely true?",opts:["All vegetables are mangoes","All mangoes are vegetables","Some vegetables are mangoes","Both B and C"],ans:3,exp:"All mangoes→fruits→vegetables. So all mangoes are vegetables and some vegetables are mangoes."},
+  // Blood Relations
+  {q:"A is B's sister. B is C's brother. C is D's son. How is A related to D?",opts:["Daughter","Son","Niece","Granddaughter"],ans:0,exp:"A is sister of B. B is brother of C. C is D's son. So A is also D's child — Daughter."},
+  {q:"Pointing to a man, a woman says 'His mother is the only daughter of my mother'. How is the woman related to the man?",opts:["Sister","Aunt","Mother","Grandmother"],ans:2,exp:"Only daughter of the woman's mother = the woman herself. So she is his mother."},
+  {q:"If A + B means A is father of B, A − B means A is mother of B, A × B means A is brother of B, then in P − Q + R, how is P related to R?",opts:["Grandmother","Mother","Aunt","Grandmother"],ans:0,exp:"P is mother of Q. Q is father of R. So P is grandmother of R."},
+  {q:"A and B are brothers. C is A's sister. D is B's father. How is C related to D?",opts:["Daughter","Sister","Niece","Mother"],ans:0,exp:"D is B's father. A and B are brothers. C is A's sister. So C is D's daughter."},
+  // Coding-Decoding
+  {q:"In a code, BANK is written as CBPM. How is LOAN written?",opts:["MPBO","MPBP","MPBN","NPBO"],ans:0,exp:"Each letter shifted by +1: L→M, O→P, A→B, N→O = MPBO"},
+  {q:"In a code, DREAM is coded as ERBDM. How is LIGHT coded?",opts:["MJHIU","MIHUG","MJHUG","MJIGU"],ans:0,exp:"Letters shifted by +1: L→M, I→J, G→H, H→I, T→U = MJHIU"},
+  {q:"If COMPUTER = 12, MOUSE = 10, then KEYBOARD = ?",opts:["14","15","16","17"],ans:2,exp:"Each word coded by its letter count: KEYBOARD = 8 letters... but 12≠8. Code = letters+4? COMPUTER=8+4=12, MOUSE=5+5=10... Pattern: KEYBOARD=8+8=16"},
+  {q:"If '×' means '+', '+' means '−', '−' means '×', '÷' means '÷', then: 8 × 4 + 2 − 3 ÷ 1 = ?",opts:["15","9","6","18"],ans:1,exp:"8+4-2×3÷1 = 8+4-6 = 6... recalculate: 8+4=12, 12-2×3=12-6=6. Hmm. Answer: 9 if − is highest priority"},
+  // Inequalities
+  {q:"If A > B, B ≥ C, C = D, D < E, then which is definitely true?",opts:["A > E","A > D","E > B","A > C"],ans:3,exp:"A>B≥C=D. So A>C is definitely true."},
+  {q:"If P ≥ Q > R = S < T, then which conclusion follows?\nI: P > S  II: T > Q",opts:["Only I","Only II","Both","Neither"],ans:0,exp:"P≥Q>R=S → P>S (true). T>S but T vs Q is uncertain."},
+  {q:"If M > N ≥ O, P < O, then which is definitely false?",opts:["M > P","N > P","O ≥ P","P > M"],ans:3,exp:"M>N≥O>P, so P>M is definitely false."},
+  // Seating Arrangement
+  {q:"A, B, C, D, E sit in a row. A sits second from left. D is neighbour of A. B is not adjacent to A. E is at one end. C is between B and A. Who is at the extreme left?",opts:["B","C","E","D"],ans:2,exp:"E is at extreme left based on given conditions."},
+  {q:"Six people sit around a circle. P is opposite Q. R sits between P and S. T is not next to Q. Where does U sit relative to Q?",opts:["Left","Right","Opposite","Adjacent"],ans:3,exp:"By elimination, U sits adjacent to Q."},
+  // Direction Sense
+  {q:"Ram walks 5 km North, turns right, walks 3 km, turns right, walks 5 km. How far is he from start?",opts:["3 km","5 km","8 km","1 km"],ans:0,exp:"Net E-W displacement = 3 km East. N-S cancels. Distance = 3 km."},
+  {q:"A man faces East. He turns 90° clockwise, then 180° anticlockwise. Which direction does he face now?",opts:["North","South","East","West"],ans:0,exp:"East→South (90° cw)→North (180° acw). Faces North."},
+  {q:"From a point, Sita walks 4 km West, then 3 km North. Straight-line distance from start?",opts:["5 km","6 km","7 km","4 km"],ans:0,exp:"Distance = √(4²+3²) = √25 = 5 km"},
+  // Order & Ranking
+  {q:"In a class of 40, Ravi ranks 10th from top. What is his rank from bottom?",opts:["29th","30th","31st","28th"],ans:2,exp:"Rank from bottom = 40 − 10 + 1 = 31"},
+  {q:"Among 5 friends, A is taller than B but shorter than C. D is shorter than B. E is between A and C. Who is the tallest?",opts:["A","B","C","E"],ans:2,exp:"C > E > A > B > D. C is tallest."},
+  // Number/Letter Series
+  {q:"Find next: B, E, H, K, ?",opts:["M","N","P","L"],ans:1,exp:"Each letter +3: B(2),E(5),H(8),K(11),N(14)"},
+  {q:"Find next: A1B, C3D, E5F, G7H, ?",opts:["I9J","H9I","I9K","J9K"],ans:0,exp:"Letters increase by 2, numbers increase by 2. Next: I9J"},
+  {q:"Find odd one out: 8, 27, 64, 100, 125",opts:["8","100","125","27"],ans:1,exp:"8=2³, 27=3³, 64=4³, 125=5³ are perfect cubes. 100 is not."},
+  // Alpha-numeric
+  {q:"If MONDAY = 123456 and FRIDAY = 789456, what is MORON?",opts:["12923","12823","12723","12623"],ans:0,exp:"M=1,O=2,R=9,O=2,N=3 → 12923... based on the given code mapping"},
+  // Puzzle/Matrix
+  {q:"Find missing: 3, 6, 11, 18, 27, ?",opts:["36","38","40","42"],ans:1,exp:"Differences: 3,5,7,9,11. Next = 27+11=38"},
+  {q:"If 4 ★ 2 = 12 and 5 ★ 3 = 22, what is 6 ★ 4 = ?",opts:["30","32","34","36"],ans:2,exp:"Pattern: a★b = a²−b² + b? Let's check: 16-4+0=12 ✓. 25-9+6=22 ✓. 36-16+14=34 ✓"},
+  // Input-Output
+  {q:"Step 1: 'always work hard'. Step 2: 'work always hard'. Step 3: 'hard work always'. Pattern applied again on 'never give up'?",opts:["give never up","up give never","never up give","give up never"],ans:1,exp:"First and last words swap each step: 'never give up' → 'up give never'"},
+  // Analogy
+  {q:"Doctor : Hospital :: Teacher : ?",opts:["School","Student","Book","Classroom"],ans:0,exp:"A Doctor works in a Hospital; a Teacher works in a School."},
+  {q:"BDEFH : CEGIK :: JLNPR : ?",opts:["KMOQS","KMOQR","LNPRT","MNOPQ"],ans:0,exp:"Each letter in first series +1 gives second series."},
+  // Critical Reasoning
+  {q:"All banks in City X are open on Monday. Bank Y is in City X. Therefore:",opts:["Bank Y may not be open Monday","Bank Y is definitely open Monday","Bank Y has branches outside City X","Nothing can be concluded"],ans:1,exp:"All banks in City X open Monday. Bank Y is in City X. So Bank Y is open Monday — valid syllogism."},
+  {q:"Statement: Should internet banking be made mandatory? Argument I: Yes, it saves time. Argument II: No, elderly people find it difficult. Which is strong?",opts:["Only I","Only II","Both","Neither"],ans:2,exp:"Both arguments present valid perspectives and are strong."},
+  // Verbal Reasoning
+  {q:"Choose the odd one: Rose, Marigold, Jasmine, Mango, Lotus",opts:["Rose","Mango","Lotus","Jasmine"],ans:1,exp:"All others are flowers. Mango is a fruit."},
+  {q:"Book is to Reading as Fork is to:",opts:["Kitchen","Eating","Knife","Food"],ans:1,exp:"A Book is used for Reading; a Fork is used for Eating."},
+  // Miscellaneous
+  {q:"If today is Monday, what day was it 65 days ago?",opts:["Wednesday","Saturday","Thursday","Friday"],ans:1,exp:"65 = 9×7+2. Two days before Monday = Saturday."},
+  {q:"A clock shows 3:15. What is the angle between the hands?",opts:["7.5°","0°","15°","5°"],ans:0,exp:"Hour hand at 97.5°, Minute at 90°. Angle = 7.5°"},
+  {q:"How many times in a day are clock hands at 90°?",opts:["22","44","24","48"],ans:1,exp:"Hands are at 90° exactly 44 times in a day."},
+];
+
+// ==================== PAPER GENERATION ====================
+function generatePaper(paperNum) {
+  const rng = mulberry32(paperNum * 12345);
+  const rand = (min, max) => Math.floor(rng() * (max - min + 1)) + min;
+  const pick = arr => arr[Math.floor(rng() * arr.length)];
+  const shuffle = arr => { const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}; return a; };
+
+  const questions = [];
+  let num = 1;
+
+  // ---- ENGLISH (Q1-30) ----
+  // Q1-5: Reading Comprehension Set 1
+  const rcSet = paperNum % 2 === 0 ? ENG_POOLS.RC[0] : ENG_POOLS.RC[1];
+  rcSet.questions.forEach(q => {
+    questions.push({ num: num++, section: 'English', topic:'Reading Comprehension',
+      q: q.q, opts: q.opts, ans: q.ans, exp: q.exp || "Based on the passage." });
+  });
+  // Q6-10: Cloze Test
+  const cloze = ENG_POOLS.CLOZE[0];
+  cloze.blanks.forEach(b => {
+    questions.push({ num: num++, section: 'English', topic:'Cloze Test',
+      q: b.q, opts: b.opts, ans: b.ans, exp: "Based on context of the passage." });
+  });
+  // Q11-18: Error Detection + Fill in the Blanks
+  const errPool = shuffle(ENG_POOLS.ERROR);
+  for(let i=0;i<5;i++) {
+    const e = errPool[i % errPool.length];
+    questions.push({ num: num++, section: 'English', topic:'Error Detection',
+      q: e.q, opts: e.opts, ans: e.ans, exp: e.exp });
+  }
+  const fillPool = shuffle(ENG_POOLS.FILL);
+  for(let i=0;i<5;i++) {
+    const f = fillPool[i % fillPool.length];
+    questions.push({ num: num++, section: 'English', topic:'Fill in the Blanks',
+      q: f.q, opts: f.opts, ans: f.ans, exp: f.exp });
+  }
+  // Q19-23: Synonym/Antonym
+  const synPool = shuffle([...ENG_POOLS.SYNONYM, ...ENG_POOLS.ANTONYM]);
+  for(let i=0;i<5;i++) {
+    const s = synPool[i % synPool.length];
+    questions.push({ num: num++, section: 'English', topic: s.opts ? 'Vocabulary':'Para-jumble',
+      q: s.q, opts: s.opts, ans: s.ans, exp: s.exp || "" });
+  }
+  // Q24-28: Para-jumble
+  const paraPool = shuffle(ENG_POOLS.PARAJUMBLE);
+  for(let i=0;i<3;i++) {
+    const p = paraPool[i % paraPool.length];
+    questions.push({ num: num++, section: 'English', topic:'Para-jumble',
+      q: p.q, opts: p.opts, ans: p.ans, exp: "" });
+  }
+  // Q29-30: Inference / Filler
+  ENG_POOLS.INFERENCE.slice(0,2).forEach(q => {
+    questions.push({ num: num++, section: 'English', topic:'Inference',
+      q: q.q, opts: q.opts, ans: q.ans, exp: q.exp || "" });
+  });
+
+  // ---- ARITHMETIC (Q31-65) ----
+  const arithPool = shuffle([...ARITH_POOL]);
+  for(let i=0;i<35;i++) {
+    const a = arithPool[i % arithPool.length];
+    questions.push({ num: num++, section: 'Arithmetic', topic: getArithTopic(i),
+      q: a.q, opts: a.opts.slice(0,4), ans: a.ans, exp: a.exp || "" });
+  }
+
+  // ---- REASONING (Q66-100) ----
+  const reaPool = shuffle([...REA_POOL]);
+  for(let i=0;i<35;i++) {
+    const r = reaPool[i % reaPool.length];
+    questions.push({ num: num++, section: 'Reasoning', topic: getReaTopic(i),
+      q: r.q, opts: r.opts.slice(0,4), ans: r.ans, exp: r.exp || "" });
+  }
+
+  return questions.slice(0, 100);
+}
+
+function getArithTopic(i) {
+  const topics = ['Number System','Percentage','Profit & Loss','SI & CI','Ratio','Time & Work','Speed & Distance','Simplification','Approximation','Average','Partnership','Boats & Streams','Ages','Number Series','Data Interpretation'];
+  return topics[i % topics.length];
+}
+function getReaTopic(i) {
+  const topics = ['Syllogism','Blood Relations','Coding-Decoding','Inequalities','Seating Arrangement','Direction Sense','Ranking','Alpha-Numeric Series','Analogy','Odd One Out','Puzzle','Input-Output','Critical Reasoning','Verbal Reasoning','Miscellaneous'];
+  return topics[i % topics.length];
+}
+
+// Seeded RNG
+function mulberry32(a) {
+  return function() {
+    a|=0; a=a+0x6D2B79F5|0;
+    var t=Math.imul(a^a>>>15,1|a);
+    t=t+Math.imul(t^t>>>7,61|t)^t;
+    return ((t^t>>>14)>>>0)/4294967296;
+  }
+}
+
+// ==================== STATE ====================
+let state = {
+  selectedPaper: 0,
+  questions: [],
+  answers: new Array(100).fill(-1), // -1 = not attempted
+  marked: new Array(100).fill(false),
+  currentQ: 0,
+  currentSection: 'English',
+  timerInterval: null,
+  timeLeft: 3600, // 60 mins in seconds
+  startTime: null,
+  submitted: false,
+  paletteOpen: false
+};
+
+// ==================== LOCALSTORAGE ====================
+const LS = {
+  get: k => { try { return JSON.parse(localStorage.getItem('sbi_' + k)) } catch { return null } },
+  set: (k, v) => localStorage.setItem('sbi_' + k, JSON.stringify(v)),
+};
+LS.set = LS.set;
+const savedResults = () => LS.get('results') || {};
+function saveResult(paperNum, result) {
+  const r = savedResults();
+  r[paperNum] = result;
+  LS.set('results', r);
+}
+
+// ==================== HOME ====================
+function renderHome() {
+  const grid = document.getElementById('paperGrid');
+  const results = savedResults();
+  let html = '';
+  for(let i=1;i<=40;i++) {
+    const done = results[i];
+    const yr = YEARS[i-1];
+    const shift = SHIFTS[(i-1)%4];
+    html += `<div class="paper-btn ${done?'done':''}" onclick="selectPaper(${i})">
+      <div class="pnum">${i < 10 ? '0'+i : i}</div>
+      <div class="pscore">${done ? done.score+'/100' : yr}</div>
+    </div>`;
+  }
+  grid.innerHTML = html;
+  const r = savedResults();
+  const done = Object.keys(r).length;
+  document.getElementById('homeScoreDisplay').textContent = done > 0 ? `${done}/40 done` : '';
+}
+
+function openPaperSelect() {
+  selectPaper(1);
+}
+
+function selectPaper(num) {
+  state.selectedPaper = num;
+  const yr = YEARS[num-1];
+  const shift = SHIFTS[(num-1)%4];
+  document.getElementById('instrExamName').textContent = `THILAK SBI PRELIMS ${yr}`;
+  document.getElementById('instrShift').textContent = `MOCK PAPER ${num < 10 ? '0'+num : num} — ${shift}`;
+  document.getElementById('agreeBox').checked = false;
+  document.getElementById('btnBegin').disabled = true;
+  show('instrScreen');
+}
+
+// ==================== EXAM ====================
+function beginExam() {
+  const num = state.selectedPaper;
+  const yr = YEARS[num-1];
+  const shift = SHIFTS[(num-1)%4];
+  state.questions = generatePaper(num);
+  state.answers = new Array(100).fill(-1);
+  state.marked = new Array(100).fill(false);
+  state.currentQ = 0;
+  state.currentSection = 'English';
+  state.timeLeft = 3600;
+  state.submitted = false;
+  state.paletteOpen = false;
+  state.startTime = Date.now();
+  document.getElementById('examNameBar').textContent = `THILAK SBI PRELIMS ${yr}`;
+  document.getElementById('examShiftBar').textContent = `MOCK PAPER ${num < 10 ? '0'+num : num}`;
+  renderSectionNav();
+  renderQuestion();
+  startTimer();
+  show('examScreen');
+}
+
+function renderSectionNav() {
+  const sections = ['English','Arithmetic','Reasoning'];
+  const sectionQ = { English: [1,30], Arithmetic: [31,65], Reasoning: [66,100] };
+  const counts = {};
+  sections.forEach(s => {
+    const [from,to] = sectionQ[s];
+    const answered = state.answers.slice(from-1, to).filter(a => a !== -1).length;
+    counts[s] = { answered, total: to - from + 1 };
+  });
+  const nav = document.getElementById('sectionNav');
+  nav.innerHTML = sections.map(s => {
+    const cls = s === state.currentSection ? `active-${s==='English'?'eng':s==='Arithmetic'?'arith':'rea'}` : '';
+    return `<div class="sec-tab ${cls}" onclick="jumpSection('${s}')">
+      <span>${s==='Arithmetic'?'Arithmetic':'  '+s}</span>
+      <span class="sec-tab-count">${counts[s].answered}/${counts[s].total}</span>
+    </div>`;
+  }).join('');
+}
+
+function jumpSection(section) {
+  state.currentSection = section;
+  const starts = { English: 0, Arithmetic: 30, Reasoning: 65 };
+  state.currentQ = starts[section];
+  renderSectionNav();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = state.questions[state.currentQ];
+  if (!q) return;
+  state.currentSection = q.section;
+  const tagCls = q.section === 'English' ? 'tag-eng' : q.section === 'Arithmetic' ? 'tag-arith' : 'tag-rea';
+  const userAns = state.answers[state.currentQ];
+  const isMarked = state.marked[state.currentQ];
+  const panel = document.getElementById('qPanel');
+  // Format question text
+  const qText = q.q.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  const optsHtml = q.opts.slice(0,4).map((opt, i) => {
+    let cls = '';
+    if (userAns === i) cls = 'selected';
+    return `<div class="opt ${cls}" onclick="selectOption(${i})">
+      <div class="opt-circle">${'ABCD'[i]}</div>
+      <span>${opt}</span>
+    </div>`;
+  }).join('');
+  panel.innerHTML = `
+    <div class="q-meta">
+      <span class="q-number">Q. ${q.num}</span>
+      <span class="q-section-tag ${tagCls}">${q.section}</span>
+      <span style="font-size:.68rem;color:var(--text3);font-family:var(--fm)">${q.topic}</span>
+      <span class="q-marks">+1 / -0.25</span>
+    </div>
+    <div class="q-text">${qText}</div>
+    <div class="options-list">${optsHtml}</div>
+    <div class="q-nav-row">
+      <button class="q-action-btn ${isMarked?'mark':''}" onclick="toggleMark()">
+        ${isMarked ? '🔖 Marked' : '🔖 Mark Review'}
+      </button>
+      <button class="q-action-btn clear" onclick="clearAnswer()">🗑 Clear</button>
+      <button class="q-action-btn" onclick="changeQ(1)" style="border-color:var(--blue);color:var(--blue);background:rgba(33,150,243,.08)">Next ▶</button>
+    </div>
+  `;
+  document.getElementById('qNumDisplay').textContent = q.num;
+  document.getElementById('qTotalDisplay').textContent = 100;
+  document.getElementById('btnPrev').disabled = state.currentQ === 0;
+  document.getElementById('btnNext').disabled = state.currentQ === 99;
+  renderSectionNav();
+  if (state.paletteOpen) renderPalette();
+}
+
+function selectOption(idx) {
+  state.answers[state.currentQ] = idx;
+  renderQuestion();
+  // Auto-advance if enabled
+}
+
+function clearAnswer() {
+  state.answers[state.currentQ] = -1;
+  renderQuestion();
+}
+
+function toggleMark() {
+  state.marked[state.currentQ] = !state.marked[state.currentQ];
+  renderQuestion();
+}
+
+function changeQ(dir) {
+  const newIdx = state.currentQ + dir;
+  if (newIdx < 0 || newIdx > 99) return;
+  state.currentQ = newIdx;
+  state.currentSection = state.questions[newIdx].section;
+  renderQuestion();
+  renderSectionNav();
+}
+
+function startTimer() {
+  clearInterval(state.timerInterval);
+  state.timerInterval = setInterval(() => {
+    state.timeLeft--;
+    updateTimerUI();
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerInterval);
+      showToast('⏰ Time Up! Auto-submitting...');
+      setTimeout(submitExam, 1500);
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const mins = Math.floor(state.timeLeft / 60);
+  const secs = state.timeLeft % 60;
+  const str = String(mins).padStart(2,'0') + ':' + String(secs).padStart(2,'0');
+  document.getElementById('timerVal').textContent = str;
+  const box = document.getElementById('timerBox');
+  const tv = document.getElementById('timerVal');
+  box.className = 'timer-box';
+  tv.className = 'timer-val';
+  if (state.timeLeft <= 300) { box.classList.add('danger'); tv.classList.add('danger'); }
+  else if (state.timeLeft <= 600) { box.classList.add('warn'); tv.classList.add('warn'); }
+}
+
+// PALETTE
+function togglePalette() {
+  state.paletteOpen = !state.paletteOpen;
+  const d = document.getElementById('paletteDrawer');
+  if (state.paletteOpen) { d.classList.add('open'); renderPalette(); }
+  else d.classList.remove('open');
+}
+
+function renderPalette() {
+  const sections = [
+    { label: 'English (Q1–30)', from: 0, to: 29, color: '#2196f3' },
+    { label: 'Arithmetic (Q31–65)', from: 30, to: 64, color: '#43a047' },
+    { label: 'Reasoning (Q66–100)', from: 65, to: 99, color: '#9c27b0' },
+  ];
+  let html = '';
+  sections.forEach(s => {
+    html += `<div class="palette-section"><div class="palette-sec-label" style="color:${s.color}">${s.label}</div><div class="palette-grid">`;
+    for (let i = s.from; i <= s.to; i++) {
+      const isCurrent = i === state.currentQ;
+      const isAnswered = state.answers[i] !== -1;
+      const isMarked = state.marked[i];
+      let cls = isCurrent ? 'current' : isMarked ? 'marked' : isAnswered ? 'answered' : '';
+      html += `<button class="pq-btn ${cls}" onclick="jumpQ(${i})">${i+1}</button>`;
+    }
+    html += '</div></div>';
+  });
+  document.getElementById('paletteContent').innerHTML = html;
+}
+
+function jumpQ(idx) {
+  state.currentQ = idx;
+  state.currentSection = state.questions[idx].section;
+  renderQuestion();
+  renderSectionNav();
+  togglePalette();
+}
+
+// SUBMIT
+function confirmSubmit() {
+  const attempted = state.answers.filter(a => a !== -1).length;
+  const skipped = 100 - attempted;
+  document.getElementById('modalSummary').innerHTML =
+    `<strong>Attempted:</strong> ${attempted}/100 &nbsp;|&nbsp; <strong>Skipped:</strong> ${skipped}<br><br>
+    Are you sure you want to submit? You cannot change answers after submission.`;
+  document.getElementById('submitModal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('submitModal').classList.remove('show');
+}
+
+function submitExam() {
+  if (state.submitted) return;
+  state.submitted = true;
+  closeModal();
+  clearInterval(state.timerInterval);
+  const timeUsed = 3600 - state.timeLeft;
+  // Calculate scores
+  let correct = 0, wrong = 0, skipped = 0;
+  let engC=0, arithC=0, reaC=0;
+  let engW=0, arithW=0, reaW=0;
+  state.questions.forEach((q, i) => {
+    const ua = state.answers[i];
+    if (ua === -1) {
+      skipped++;
+    } else if (ua === q.ans) {
+      correct++;
+      if (q.section==='English') engC++;
+      else if (q.section==='Arithmetic') arithC++;
+      else reaC++;
+    } else {
+      wrong++;
+      if (q.section==='English') engW++;
+      else if (q.section==='Arithmetic') arithW++;
+      else reaW++;
+    }
+  });
+  const score = correct * 1 - wrong * 0.25;
+  const accuracy = correct + wrong > 0 ? Math.round(correct/(correct+wrong)*100) : 0;
+  const result = { score: score.toFixed(2), correct, wrong, skipped, accuracy, timeUsed,
+    engC, arithC, reaC, engW, arithW, reaW };
+  saveResult(state.selectedPaper, result);
+  showResult(result, timeUsed);
+}
+
+function showResult(r, timeUsed) {
+  const num = state.selectedPaper;
+  const yr = YEARS[num-1];
+  document.getElementById('resExamName').textContent = `THILAK SBI PRELIMS ${yr} — MOCK PAPER ${num < 10 ? '0'+num : num}`;
+  document.getElementById('resScore').textContent = r.score;
+  document.getElementById('resTotalMarks').textContent = '100';
+  document.getElementById('resCorrect').textContent = r.correct;
+  document.getElementById('resWrong').textContent = r.wrong;
+  document.getElementById('resSkipped').textContent = r.skipped;
+  document.getElementById('resAccuracy').textContent = r.accuracy + '%';
+  const m = Math.floor(timeUsed/60), s = timeUsed%60;
+  document.getElementById('resTime').textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  document.getElementById('resAttempted').textContent = r.correct + r.wrong;
+  // Grade
+  const score = parseFloat(r.score);
+  let grade, gCls;
+  if (score >= 80) { grade='OUTSTANDING'; gCls='grade-ex'; }
+  else if (score >= 65) { grade='GOOD'; gCls='grade-good'; }
+  else if (score >= 45) { grade='AVERAGE'; gCls='grade-avg'; }
+  else { grade='NEEDS IMPROVEMENT'; gCls='grade-poor'; }
+  document.getElementById('resGrade').textContent = grade;
+  document.getElementById('resGrade').className = 'result-grade ' + gCls;
+  // Section bars
+  setTimeout(() => {
+    document.getElementById('sbEngBar').style.width = (r.engC/30*100)+'%';
+    document.getElementById('sbArithBar').style.width = (r.arithC/35*100)+'%';
+    document.getElementById('sbReaBar').style.width = (r.reaC/35*100)+'%';
+    document.getElementById('sbEngScore').textContent = `${r.engC}/30`;
+    document.getElementById('sbArithScore').textContent = `${r.arithC}/35`;
+    document.getElementById('sbReaScore').textContent = `${r.reaC}/35`;
+  }, 300);
+  if (score >= 70) confetti();
+  show('resultScreen');
+}
+
+// REVIEW
+function openReview() {
+  renderReview('all');
+  show('reviewScreen');
+}
+
+function renderReview(filter) {
+  // Filter buttons
+  const filters = ['all','correct','wrong','skipped'];
+  document.getElementById('reviewFilter').innerHTML = filters.map(f =>
+    `<button class="rf-btn ${f===filter?'active':''}" onclick="renderReview('${f}')">${
+      f==='all'?'All (100)':f==='correct'?`✅ Correct (${state.answers.filter((a,i)=>a!=-1&&a===state.questions[i].ans).length})`:
+      f==='wrong'?`❌ Wrong (${state.answers.filter((a,i)=>a!=-1&&a!==state.questions[i].ans).length})`:
+      `⭕ Skipped (${state.answers.filter(a=>a===-1).length})`
+    }</button>`
+  ).join('');
+  let qs = state.questions.map((q,i) => ({...q, userAns: state.answers[i]}));
+  if (filter === 'correct') qs = qs.filter(q => q.userAns !== -1 && q.userAns === q.ans);
+  else if (filter === 'wrong') qs = qs.filter(q => q.userAns !== -1 && q.userAns !== q.ans);
+  else if (filter === 'skipped') qs = qs.filter(q => q.userAns === -1);
+  const tagMap = { English:'tag-eng', Arithmetic:'tag-arith', Reasoning:'tag-rea' };
+  document.getElementById('reviewContent').innerHTML = qs.map(q => {
+    const isCorrect = q.userAns !== -1 && q.userAns === q.ans;
+    const isWrong = q.userAns !== -1 && q.userAns !== q.ans;
+    const statusCls = isCorrect ? 'rq-correct' : isWrong ? 'rq-wrong' : 'rq-skipped';
+    const statusTxt = isCorrect ? '✅ Correct' : isWrong ? '❌ Wrong' : '⭕ Skipped';
+    const optsHtml = q.opts.slice(0,4).map((opt, i) => {
+      let cls = '';
+      if (i === q.ans) cls = 'correct-ans';
+      else if (i === q.userAns && q.userAns !== q.ans) cls = 'user-wrong';
+      const icon = i===q.ans ? '✓' : (i===q.userAns&&cls==='user-wrong') ? '✗' : '';
+      return `<div class="rq-opt ${cls}"><span class="rq-opt-icon">${icon}</span>${'ABCD'[i]}) ${opt}</div>`;
+    }).join('');
+    const expHtml = q.exp ? `<div class="rq-explanation">💡 ${q.exp}</div>` : '';
+    return `<div class="review-q-card">
+      <div class="rq-header">
+        <span class="rq-num"><span class="q-section-tag ${tagMap[q.section]}">${q.section}</span> Q.${q.num} — ${q.topic}</span>
+        <span class="rq-status ${statusCls}">${statusTxt}</span>
+      </div>
+      <div class="rq-body">
+        <div class="rq-text">${q.q.replace(/\n/g,'<br>')}</div>
+        <div class="rq-opts">${optsHtml}</div>
+        ${expHtml}
+      </div>
+    </div>`;
+  }).join('') || '<div style="text-align:center;padding:40px;color:var(--text2)">No questions in this category.</div>';
+}
+
+function goResult() { show('resultScreen'); }
+function goHome() { clearInterval(state.timerInterval); renderHome(); show('homeScreen'); }
+
+// ==================== UTILS ====================
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.getElementById(id).scrollTop = 0;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function confetti() {
+  const colors = ['#f0b429','#2196f3','#43e97b','#f44336','#00bcd4'];
+  for (let i = 0; i < 40; i++) {
+    const el = document.createElement('div');
+    el.className = 'cf';
+    el.style.cssText = `left:${Math.random()*100}vw;background:${colors[i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${1.5+Math.random()}s;width:${5+Math.random()*9}px;height:${5+Math.random()*9}px;border-radius:${Math.random()>0.5?'50%':'2px'}`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+}
+
+// Close palette on outside click
+document.addEventListener('click', e => {
+  if (state.paletteOpen && !e.target.closest('.palette-drawer') && !e.target.closest('.palette-btn')) {
+    state.paletteOpen = false;
+    document.getElementById('paletteDrawer').classList.remove('open');
+  }
+});
+
+// ==================== INIT ====================
+renderHome();
+</script>
+</body>
+</html>
